@@ -1,0 +1,1287 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HMJK UIN Alauddin</title>
+<meta name="description" content="Website Himpunan Mahasiswa Jurusan Kedokteran FKIK UIN Alauddin Makassar: visi misi, pengurus, departemen, program kerja, dokumentasi, dan agenda kegiatan.">
+<meta name="theme-color" content="#14532D">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%2314532D'/%3E%3Cpath d='M8 36h12l4-6 4 6h4l3 5 5-26 5 32 3-11h8' fill='none' stroke='%23D7F59E' stroke-width='4' stroke-linejoin='round' stroke-linecap='round'/%3E%3C/svg%3E">
+<script>
+/* ================== PENGATURAN PEMASANGAN ==================
+   Tempel URL Web App Google Apps Script di antara tanda kutip API_URL
+   (lihat PANDUAN.html, langkah 5). Selama API_URL kosong, website berjalan
+   dalam MODE DEMO: data contoh, dan editan admin hanya tersimpan di browser.
+   ========================================================== */
+window.HMJK_CONFIG = {
+  API_URL: "https://script.google.com/macros/s/AKfycbxfC1IAnk6FvAksCIYjMjDpEvSa1xNVRJ-QtsR1Hof4DT6bTofFuhMTrgdpLwRsYp3hKA/exec",
+  ZONA_WAKTU: "Asia/Makassar"
+};
+</script>
+<style>
+/* VOICE: hangat, rapi, akademik — rumah bersama mahasiswa kedokteran
+   IDEA: "Kabinet Simfoni" — paranada yang sekaligus rekaman EKG
+   TYPE: Fraunces (judul, serif elegan) + Plus Jakarta Sans (isi), di-host sendiri di folder fonts/
+   MOTION: muncul halus saat digulir, angka menghitung, garis EKG menggambar diri, foto Ken Burns */
+@font-face{font-family:"Fraunces";font-style:normal;font-weight:100 900;font-display:swap;src:url(fonts/fraunces-latin-opsz-normal.woff2) format("woff2")}
+@font-face{font-family:"Fraunces";font-style:italic;font-weight:100 900;font-display:swap;src:url(fonts/fraunces-latin-opsz-italic.woff2) format("woff2")}
+@font-face{font-family:"Plus Jakarta Sans";font-style:normal;font-weight:200 800;font-display:swap;src:url(fonts/plus-jakarta-sans-latin-wght-normal.woff2) format("woff2")}
+:root{color-scheme:light dark;
+--forest:#14532D;--grass:#4CAF50;--lime:#D7F59E;--sun:#FFC107;--royal:#1E3A8A;--deep:#0A2E1B;--white:#FFFFFF;
+--bg:light-dark(#FFFFFF,#08261A);--soft:light-dark(#F4F9EC,#0D3322);--card:light-dark(#FFFFFF,#0F3A26);
+--ink:light-dark(#0A2E1B,#EAF6D8);--muted:light-dark(#4B6354,#A8C4A2);--line:light-dark(#DCEACD,#245B3B);
+--accent:light-dark(#14532D,#D7F59E);--on-accent:light-dark(#FFFFFF,#0A2E1B);--link:light-dark(#14532D,#D7F59E);--hl:light-dark(#2E7D32,#D7F59E);
+--serif:"Fraunces",Georgia,"Times New Roman",serif;--sans:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+--ease:cubic-bezier(.22,1,.36,1);--lift:0 28px 50px -30px rgba(10,46,27,.55);
+--ecg:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='60'%3E%3Cpath d='M0 30h90l8-10 8 10h14l6 7 9-34 9 46 6-19h20l10-8 10 8h130' fill='none' stroke='%23D7F59E' stroke-width='1.6' stroke-linejoin='round'/%3E%3C/svg%3E")}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:90px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.08;margin:0 0 .5em;text-wrap:balance;letter-spacing:-.015em;font-optical-sizing:auto}
+h1{font-size:clamp(36px,5.4vw,64px)}h2{font-size:clamp(28px,3.4vw,44px)}h3{font-size:20px;line-height:1.25;font-weight:600}
+a{color:var(--link)}
+img{max-width:100%}
+::selection{background:var(--lime);color:var(--deep)}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(5vw,16px)}
+.band{padding:clamp(56px,8vw,108px) 0}.soft{background:var(--soft)}
+.muted{color:var(--muted)}.small{font-size:13px}.empty{color:var(--muted);font-style:italic;margin:0}
+.eyebrow{display:flex;align-items:center;gap:12px;font:700 12px/1.3 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--hl);margin:0 0 14px}
+.eyebrow::before{content:"";width:32px;height:1px;background:currentColor;flex:none}
+.head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:12px 28px;margin-bottom:clamp(26px,3vw,42px)}.head h2{margin:0}.head p:not(.eyebrow){margin:0;max-width:56ch}
+.lh{display:flex;align-items:center;gap:16px}.glogo{width:64px;height:64px;object-fit:contain;flex:none}
+.gl{font-weight:700;font-size:15px;text-decoration:none;display:inline-flex;gap:6px;align-items:center;min-height:44px}.gl:hover{text-decoration:underline;text-underline-offset:4px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:11px 22px;border-radius:999px;border:1.5px solid transparent;font:700 15px/1.2 var(--sans);text-decoration:none;cursor:pointer;background:var(--accent);color:var(--on-accent);white-space:nowrap;transition:transform .35s var(--ease),box-shadow .35s var(--ease),background .2s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 14px 26px -16px rgba(10,46,27,.65)}
+.btn.sun{background:var(--sun);color:var(--deep)}.btn.ghost{background:transparent;border-color:rgba(255,255,255,.55);color:#fff}.btn.ghost:hover{background:rgba(255,255,255,.08)}
+.btn.line{background:transparent;border-color:var(--line);color:var(--ink)}.btn.dark{background:var(--deep);color:var(--lime)}
+.btn.danger{background:transparent;color:#C0392B;border-color:#F1C4BE}.btn[disabled]{opacity:.5;cursor:not-allowed;transform:none;box-shadow:none}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible,.btn:focus-within{outline:3px solid var(--sun);outline-offset:2px}
+/* gerak */
+.rv{opacity:0}
+.rv.in{opacity:1;animation:rvIn .95s var(--ease) backwards;animation-delay:calc(var(--i,0) * 80ms)}
+@keyframes rvIn{from{opacity:0;transform:translateY(28px)}}
+.pg>*{animation:pgIn .6s var(--ease) backwards}
+.ld{animation:pgIn 1s var(--ease) backwards;animation-delay:var(--d,0s)}
+.rise{animation:pgIn .9s var(--ease) backwards;animation-delay:calc(.35s + var(--i,0) * 70ms)}
+@keyframes pgIn{from{opacity:0;transform:translateY(16px)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes float{50%{transform:translateY(-14px)}}
+@keyframes slide{to{background-position-x:-320px}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1}}
+@media print{.rv{opacity:1}}
+</style>
+</head>
+<body>
+<style>
+.demo{background:var(--sun);color:var(--deep);font-size:13px;font-weight:600;text-align:center;padding:6px 16px}
+.top{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:saturate(1.4) blur(14px);-webkit-backdrop-filter:saturate(1.4) blur(14px);border-bottom:1px solid transparent;transition:border-color .3s,box-shadow .3s}
+.top.sc{border-bottom-color:var(--line);box-shadow:0 12px 30px -26px rgba(10,46,27,.55)}
+.top .wrap{display:flex;align-items:center;gap:12px;min-height:74px;position:relative}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink);margin-right:auto}
+.mark{width:48px;height:48px;border-radius:50%;background:var(--forest);color:var(--lime);display:grid;place-items:center;font:600 12px/1 var(--serif);flex:none;overflow:hidden;box-shadow:inset 0 0 0 2px var(--lime);transition:transform .6s var(--ease)}
+.brand:hover .mark{transform:rotate(-8deg) scale(1.05)}
+.mark img{width:100%;height:100%;object-fit:contain}.mark.img{background:#fff;padding:3px}
+.brand b{font:600 20px/1.05 var(--serif);display:block;letter-spacing:-.01em}.brand small{font-size:12.5px;color:var(--muted);display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nav{display:flex;gap:2px;align-items:center}
+.nav>a,.dd>summary{position:relative;padding:10px 13px;border-radius:999px;text-decoration:none;color:var(--ink);font-weight:600;font-size:15px;min-height:44px;display:inline-flex;align-items:center;gap:6px;cursor:pointer;list-style:none}
+.dd>summary::-webkit-details-marker{display:none}
+.nav>a::after,.dd>summary::after{content:"";position:absolute;left:13px;right:13px;bottom:6px;height:2px;border-radius:2px;background:var(--grass);transform:scaleX(0);transform-origin:left;transition:transform .4s var(--ease)}
+.nav>a:hover::after,.nav>a[aria-current=page]::after,.dd>summary:hover::after,.dd.cur>summary::after{transform:scaleX(1)}
+.nav>a[aria-current=page],.dd.cur>summary{color:var(--hl)}
+.dd{position:relative}.dd summary svg{width:14px;height:14px;transition:transform .3s var(--ease)}.dd[open] summary svg{transform:rotate(180deg)}
+.ddp{position:absolute;top:calc(100% + 12px);left:50%;width:min(620px,92vw);transform:translateX(-50%);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px;padding:12px;background:var(--card);border:1px solid var(--line);border-radius:24px;box-shadow:0 34px 64px -34px rgba(10,46,27,.6);animation:ddIn .35s var(--ease) backwards}
+@keyframes ddIn{from{opacity:0;margin-top:-8px}}
+.ddp a{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;align-items:center;padding:8px 10px;border-radius:14px;text-decoration:none;color:var(--ink);transition:background .2s}
+.ddp a:hover,.ddp a[aria-current=page]{background:var(--soft)}
+.ddp img,.ddp .ddi{width:44px;height:44px;object-fit:contain;transition:transform .5s var(--ease)}.ddp a:hover img{transform:scale(1.1) rotate(-5deg)}
+.ddi{display:grid;place-items:center;border-radius:12px;font:700 10px var(--sans)}
+.ddp b{display:block;font-size:14px;line-height:1.25}.ddp small{display:block;font-size:11.5px;color:var(--muted);letter-spacing:.12em;text-transform:uppercase}
+.ddp a.all{grid-column:1/-1;display:flex;justify-content:center;margin-top:6px;padding:12px;border-top:1px solid var(--line);border-radius:0 0 14px 14px;font-weight:700;color:var(--link)}
+.iconbtn{width:44px;height:44px;border-radius:50%;display:inline-grid;place-items:center;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;flex:none;text-decoration:none;font:600 18px/1 var(--sans);transition:background .2s,transform .3s var(--ease)}
+.iconbtn:hover{background:var(--soft)}.iconbtn[disabled]{opacity:.4;cursor:not-allowed}
+.iconbtn svg{width:20px;height:20px}
+.menu{display:none}
+@media(max-width:1020px){.menu{display:inline-grid}.nav{display:none;position:absolute;left:0;right:0;top:74px;background:var(--bg);border-bottom:1px solid var(--line);flex-direction:column;align-items:stretch;padding:8px max(5vw,16px) 16px;box-shadow:0 18px 30px -20px rgba(10,46,27,.4);max-height:calc(100vh - 74px);overflow:auto}.nav.open{display:flex}
+.nav>a::after,.dd>summary::after{display:none}.nav>a[aria-current=page],.dd.cur>summary{background:var(--soft)}
+.ddp{position:static;transform:none;width:auto;grid-template-columns:minmax(0,1fr);box-shadow:none;margin:4px 0 8px;animation:none}}
+@media(max-width:420px){.brand small{display:none}}
+</style>
+<div class="demo" id="demoBar" hidden>Pratinjau mode demo — pengurus sesuai SK No. 001/KPTS/HMJ KEDOKTERAN/I/2026, program kerja dari KPI Simfoni; visi dan misi masih contoh. Editan admin hanya tersimpan di browser ini.</div>
+<header class="top" id="top">
+  <div class="wrap">
+    <a class="brand" href="#beranda" id="brand"><span class="mark" id="mark">HMJK</span><span><b id="brandName">HMJK</b><small id="brandSub">UIN Alauddin Makassar</small></span></a>
+    <nav class="nav" id="nav" aria-label="Menu utama">
+      <a href="#beranda">Beranda</a>
+      <a href="#inti">Inti</a>
+      <details class="dd" id="dd"><summary>Departemen <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><div class="ddp" id="ddp"></div></details>
+      <a href="#pengurus">Pengurus</a>
+      <a href="#proker">Program Kerja</a>
+      <a href="#agenda">Agenda</a>
+      <a href="#dokumentasi">Dokumentasi</a>
+    </nav>
+    <a class="iconbtn" href="#admin" title="Mode Admin" aria-label="Mode Admin"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></a>
+    <button class="iconbtn menu" id="menuBtn" aria-label="Buka menu" aria-expanded="false" aria-controls="nav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  </div>
+</header>
+
+<style>
+/* ---------- beranda ---------- */
+.hero{position:relative;isolation:isolate;overflow:hidden;color:#fff;padding-top:clamp(48px,7vw,96px);background:radial-gradient(70% 80% at 85% 10%,#2B7C48 0,transparent 60%),radial-gradient(120% 120% at 0% 100%,#0F4027 0,var(--deep) 70%);background-color:var(--deep)}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;background-image:radial-gradient(rgba(215,245,158,.16) 1px,transparent 1px);background-size:26px 26px;-webkit-mask-image:linear-gradient(180deg,#000,transparent 80%);mask-image:linear-gradient(180deg,#000,transparent 80%)}
+.hgrid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);gap:clamp(24px,4vw,64px);align-items:center}
+.hero .eyebrow{color:var(--sun)}
+.hero h1{color:#fff;font-size:clamp(28px,3.4vw,44px);margin:0 0 8px;max-width:22ch}
+.hero .lead{color:#CFE6C4;font-size:16px;margin:0}
+.jg{font:italic 400 clamp(44px,6.8vw,94px)/1.02 var(--serif);color:var(--lime);margin:clamp(22px,3vw,34px) 0 clamp(26px,3vw,40px);letter-spacing:-.025em}
+.jg .w{display:inline-block;animation:wIn 1.1s var(--ease) backwards;animation-delay:calc(.35s + var(--i) * .14s)}
+@keyframes wIn{from{opacity:0;transform:translateY(.35em) rotate(3deg);filter:blur(8px)}}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.hart{position:relative;display:grid;place-items:center;aspect-ratio:1;width:100%;max-width:400px;justify-self:end}
+.hart::before{content:"";position:absolute;inset:8%;border-radius:50%;background:radial-gradient(circle,rgba(215,245,158,.24),transparent 68%)}
+.ring{position:absolute;inset:6%;border-radius:50%;border:1px solid rgba(215,245,158,.26)}
+.ring.r2{inset:-1%;border:1px dashed rgba(255,193,7,.45);animation:spin 90s linear infinite}
+.ring.r2::after{content:"";position:absolute;top:-5px;left:calc(50% - 5px);width:10px;height:10px;border-radius:50%;background:var(--sun);box-shadow:0 0 18px var(--sun)}
+.hart img{position:relative;width:70%;height:auto;animation:float 7s ease-in-out infinite;filter:drop-shadow(0 26px 36px rgba(0,0,0,.42))}
+@media(max-width:760px){.hgrid{grid-template-columns:minmax(0,1fr)}.hart{order:-1;justify-self:start;max-width:170px;margin-bottom:-6px}}
+.stave-box{position:relative;height:clamp(200px,22vw,260px);margin:clamp(6px,2vw,22px) calc(-1 * max(5vw,16px)) 0}
+#stave{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+#stave .sl{stroke:rgba(215,245,158,.22);stroke-width:1.1}
+#stave .ecg{fill:none;stroke:var(--lime);stroke-width:2.6;stroke-linejoin:round;stroke-linecap:round;filter:drop-shadow(0 0 6px rgba(215,245,158,.35))}
+#stave .ecg.anim{stroke-dasharray:1;stroke-dashoffset:1;animation:draw 2.6s cubic-bezier(.4,0,.2,1) .2s forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+@media (prefers-reduced-motion:reduce){#stave .ecg.anim{stroke-dashoffset:0}}
+#stave .note circle{stroke:var(--deep);stroke-width:3;transform-box:fill-box;transform-origin:center;transition:transform .25s var(--ease)}
+#stave .note.pop circle{animation:pop .7s var(--ease) backwards;animation-delay:calc(1.3s + var(--i) * .15s)}
+@keyframes pop{from{transform:scale(0)}}
+#stave .note:hover circle,#stave .note:focus-visible circle{transform:scale(1.3)}
+#stave .note:focus-visible{outline:none}
+#stave text{fill:#DDEFD2;font:700 12px var(--sans);letter-spacing:.08em;text-anchor:middle}
+#stave .blip{fill:#fff;filter:drop-shadow(0 0 7px var(--lime))}
+.hero-chips{display:none;flex-wrap:wrap;gap:8px;padding:6px 0 26px}
+.hero-chips a{color:var(--deep);background:var(--lime);border-radius:999px;padding:8px 12px;font-size:13px;font-weight:700;text-decoration:none}
+@media(max-width:700px){.hero-chips{display:flex}}
+.stats{background:var(--deep);color:#fff;border-top:1px solid rgba(215,245,158,.14)}
+.stats .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding-block:30px}
+.stat{padding:4px clamp(14px,2.4vw,28px);border-left:1px solid rgba(215,245,158,.16)}.stat:first-child{border-left:0;padding-left:0}
+.stat b{display:block;font:400 clamp(38px,4.2vw,56px)/1 var(--serif);color:var(--lime);font-variant-numeric:lining-nums tabular-nums}
+.stat span{display:block;margin-top:8px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#BFD9B4}
+@media(max-width:640px){.stats .wrap{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 0}.stat:nth-child(3){border-left:0;padding-left:0}}
+.vm{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(36px,6vw,96px);align-items:start}
+@media(max-width:900px){.vm{grid-template-columns:minmax(0,1fr)}}
+.visi{position:relative;margin:6px 0 0;padding-top:52px;font:italic 400 clamp(25px,2.8vw,38px)/1.3 var(--serif);letter-spacing:-.01em}
+.visi::before{content:"“";position:absolute;top:-22px;left:-6px;font:400 150px/1 var(--serif);color:var(--grass);opacity:.3}
+.makna{position:relative;margin:34px 0 0;padding:22px 24px 22px 28px;border-radius:0 20px 20px 0;background:var(--soft);border-left:3px solid var(--sun)}
+.makna h3{font-size:18px;margin:0 0 6px}.makna p{margin:0;color:var(--muted)}
+.misi2{list-style:none;margin:0;padding:0}
+.misi2 li{display:grid;grid-template-columns:62px minmax(0,1fr);gap:10px;padding:18px 0;border-top:1px solid var(--line);align-items:baseline}
+.misi2 li:last-child{border-bottom:1px solid var(--line)}
+.misi2 .no{font:400 30px/1 var(--serif);color:var(--grass);font-variant-numeric:lining-nums}
+.misi2 p{margin:0;font-size:17px}
+.team{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,176px),1fr));gap:clamp(12px,1.6vw,20px)}
+.team.five{grid-template-columns:repeat(5,minmax(0,1fr))}
+@media(max-width:900px){.team.five{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:560px){.team,.team.five{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.pc{position:relative;margin:0;border:1px solid var(--line);border-radius:22px;background:var(--card);overflow:hidden;transition:transform .5s var(--ease),box-shadow .5s var(--ease),border-color .3s}
+.pc:hover{transform:translateY(-6px);box-shadow:var(--lift)}
+.pimg{position:relative;display:grid;place-items:center;aspect-ratio:4/5;overflow:hidden;color:var(--lime);font:400 44px/1 var(--serif);letter-spacing:.02em;background:var(--ecg) center 78%/240px 45px no-repeat,radial-gradient(120% 90% at 50% 0%,#2B7C48,var(--forest) 45%,var(--deep))}
+.pimg:has(img){background:var(--deep)}
+.pimg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;transition:transform 1s var(--ease)}
+.pimg.z img{transform:scale(2);transform-origin:50% 68%}
+.pc:hover .pimg img{transform:scale(1.06)}.pc:hover .pimg.z img{transform:scale(2.12)}
+.pc figcaption{padding:12px 14px 15px}.pc b{display:block;line-height:1.3;font-size:15px}.pc figcaption span{font-size:13px;color:var(--muted)}
+.pc.lead{border-color:color-mix(in srgb,var(--sun) 75%,var(--line))}
+.pc.lead::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:var(--sun);z-index:2}
+.pc.lead figcaption span{color:var(--hl);font-weight:700}
+.mrail{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(2px,.6vw,8px);align-items:end;padding:16px clamp(6px,1.4vw,18px) 8px;border:1px solid var(--line);border-radius:24px;background:var(--card);margin-bottom:30px}
+.mbtn{position:relative;display:grid;justify-items:center;align-content:end;gap:7px;min-height:156px;padding:6px 0 8px;border:0;border-radius:14px;background:none;color:var(--muted);font:600 12px/1 var(--sans);cursor:pointer;transition:background .2s,color .2s}
+.mbtn:hover{background:var(--soft);color:var(--ink)}
+.mbtn i{font:500 16px/1 var(--serif);font-style:normal;color:var(--ink);min-height:16px}
+.mbar{display:block;width:min(22px,70%);height:calc(6px + var(--h,0) * 100px);border-radius:999px;background:color-mix(in srgb,var(--grass) 36%,transparent);transform-origin:bottom;transition:transform 1s var(--ease) calc(var(--i,0) * 45ms),background .25s}
+.rv:not(.in) .mbar{transform:scaleY(0)}
+.mbtn[aria-pressed=true]{color:var(--ink);background:var(--soft)}.mbtn[aria-pressed=true] .mbar{background:var(--hl)}
+.mbtn.now::after{content:"";position:absolute;bottom:0;left:calc(50% - 3px);width:6px;height:6px;border-radius:50%;background:var(--sun)}
+.agx{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,.85fr);gap:clamp(28px,4vw,56px);align-items:start}
+@media(max-width:900px){.agx{grid-template-columns:minmax(0,1fr)}}
+.agm{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:0 0 16px}.agm h3{margin:0;font-size:26px;font-weight:500}
+.agside{padding:clamp(22px,3vw,32px);border-radius:24px;background:var(--soft);border:1px solid var(--line)}
+.agside h3{font-size:19px;margin:22px 0 12px}
+.agsum{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.agsum div{padding:14px 16px;border-radius:16px;background:var(--card);border:1px solid var(--line)}
+.agsum b{display:block;font:400 34px/1 var(--serif);color:var(--hl)}.agsum span{font-size:13px;color:var(--muted)}
+.yr{display:flex;align-items:center;gap:8px}
+.agenda{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.agenda li{display:grid;grid-template-columns:60px minmax(0,1fr);gap:16px;align-items:center;padding:13px;border:1px solid var(--line);border-radius:18px;background:var(--card);transition:transform .4s var(--ease),border-color .3s;animation:pgIn .6s var(--ease) backwards;animation-delay:calc(var(--i,0) * 60ms)}
+.agenda li:hover{transform:translateX(4px);border-color:color-mix(in srgb,var(--grass) 55%,var(--line))}
+.agenda strong{display:block;font-size:16px;line-height:1.35;margin-bottom:4px}
+.date{display:grid;place-content:center;text-align:center;width:60px;height:64px;border-radius:16px;background:var(--forest);color:var(--lime);line-height:1;flex:none}
+.date b{font:500 25px/1 var(--serif)}.date span{display:block;font-size:10.5px;margin-top:5px;color:#fff;letter-spacing:.08em;text-transform:uppercase}
+.meta{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;font-size:14px;color:var(--muted)}
+.tag{display:inline-flex;align-items:center;padding:2px 10px;border-radius:999px;font-size:12px;font-weight:700;letter-spacing:.04em;text-decoration:none;white-space:nowrap;line-height:1.7}
+.dstrip{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
+@media(max-width:900px){.dstrip{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:560px){.dstrip{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.dtile{display:grid;justify-items:center;align-content:start;text-align:center;gap:8px;padding:24px 12px 20px;border:1px solid var(--line);border-radius:22px;background:var(--card);text-decoration:none;color:var(--ink);transition:transform .5s var(--ease),box-shadow .5s var(--ease)}
+.dtile:hover{transform:translateY(-6px);box-shadow:var(--lift)}
+.dtile img,.dtile .disc{width:80px;height:80px;object-fit:contain;transition:transform .7s var(--ease)}.dtile:hover img{transform:scale(1.08) rotate(-5deg)}
+.dtile b{font:700 13px/1.2 var(--sans);letter-spacing:.14em;margin-top:4px}.dtile span{font-size:13.5px;color:var(--muted);line-height:1.35}
+</style>
+
+<style>
+/* ---------- halaman dalam ---------- */
+.ptitle{position:relative;overflow:hidden;color:#fff;padding:clamp(48px,7vw,92px) 0 clamp(56px,7vw,96px);background:radial-gradient(70% 120% at 100% 0%,#22703F 0,transparent 60%),var(--deep)}
+.ptitle::after{content:"";position:absolute;left:0;right:0;bottom:14px;height:60px;background:var(--ecg) 0 center/320px 60px repeat-x;opacity:.35;animation:slide 14s linear infinite}
+.ptitle h1{color:#fff;margin:0 0 12px}.ptitle p:not(.eyebrow){margin:0;color:#CFE6C4;max-width:62ch;font-size:17px}
+.ptitle .eyebrow{color:var(--sun)}
+.crumb{font-size:14px;text-decoration:none;font-weight:700;display:inline-flex;align-items:center;gap:6px;min-height:44px;margin-bottom:8px;color:var(--lime)}
+.crumb:hover{text-decoration:underline;text-underline-offset:4px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:16px}
+.dcard{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:start;padding:20px;border-radius:24px;border:1px solid var(--line);background:var(--card);text-decoration:none;color:var(--ink);transition:transform .5s var(--ease),box-shadow .5s var(--ease)}
+.dcard:hover{transform:translateY(-5px);box-shadow:var(--lift)}
+.disc{min-width:68px;height:68px;border-radius:22px;display:grid;place-items:center;font:700 12px/1 var(--sans);padding:0 10px;flex:none}
+.dcard h3{font-size:20px;margin:2px 0 6px}
+.dlogo{width:76px;height:76px;border-radius:22px;background:var(--soft);display:grid;place-items:center;flex:none}.dlogo img{width:66px;height:66px;object-fit:contain;transition:transform .7s var(--ease)}.dcard:hover .dlogo img{transform:rotate(-6deg) scale(1.06)}
+.dcard p{margin:0;font-size:14px;color:var(--muted);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.dcard small{display:block;margin-top:8px;font-size:13px;color:var(--muted)}.dcard small b{color:var(--ink)}
+.people{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:12px}
+.person{display:grid;grid-template-columns:56px minmax(0,1fr);gap:12px;align-items:center;padding:12px;border:1px solid var(--line);border-radius:18px;background:var(--card)}
+.av{width:56px;height:56px;border-radius:50%;background:var(--forest);color:var(--lime);display:grid;place-items:center;font:500 19px var(--serif);overflow:hidden;flex:none}
+.av img{width:100%;height:100%;object-fit:cover}
+.person b{display:block;line-height:1.3}.person span{font-size:13px;color:var(--muted)}
+.pgroup{margin-bottom:clamp(44px,6vw,72px)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 28px}
+.chip{min-height:42px;padding:8px 16px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:600 14px var(--sans);cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+.chip:hover{border-color:var(--grass)}
+.chip[aria-pressed=true]{background:var(--forest);color:#fff;border-color:var(--forest)}
+.lst{margin:0;padding:0;list-style:none;display:grid;gap:12px}
+.lst li{position:relative;padding-left:30px;font-size:17px}.lst li::before{content:"";position:absolute;left:4px;top:.6em;width:10px;height:10px;border-radius:50%;background:var(--grass);box-shadow:0 0 0 5px color-mix(in srgb,var(--grass) 20%,transparent)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,5vw,72px);align-items:start}
+@media(max-width:860px){.two{grid-template-columns:minmax(0,1fr)}}
+/* kepala halaman departemen: logo, info, foto bersama, dan seluruh pengurus */
+.dhead{--dc:var(--lime);--dg:var(--forest);position:relative;isolation:isolate;overflow:hidden;color:#fff;padding:clamp(20px,3vw,36px) 0 clamp(44px,6vw,80px);background:radial-gradient(60% 70% at 100% 0%,color-mix(in srgb,var(--dg) 50%,transparent),transparent 70%),radial-gradient(120% 100% at 0% 100%,#0F4027,var(--deep) 75%);background-color:var(--deep)}
+.dhead::before{content:"";position:absolute;z-index:-1;width:min(70vw,640px);aspect-ratio:1;left:-12%;bottom:-18%;background:var(--wm,none) center/contain no-repeat;opacity:.06;animation:spin 240s linear infinite}
+.dhead::after{content:"";position:absolute;z-index:-1;inset:0;background-image:radial-gradient(rgba(215,245,158,.12) 1px,transparent 1px);background-size:26px 26px;-webkit-mask-image:linear-gradient(180deg,#000,transparent 55%);mask-image:linear-gradient(180deg,#000,transparent 55%)}
+.dh2{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(28px,5vw,72px);align-items:center;margin-top:8px}
+.dl{display:grid;place-items:center;width:clamp(96px,10vw,124px);aspect-ratio:1;border-radius:50%;background:#fff;margin-bottom:22px;box-shadow:0 0 0 6px color-mix(in srgb,var(--dc) 45%,transparent),0 24px 40px -20px rgba(0,0,0,.6);animation:logoIn 1.1s var(--ease) backwards}
+.dl img{width:84%;height:84%;object-fit:contain}.dl.dlt{font:700 18px var(--sans)}
+@keyframes logoIn{from{opacity:0;transform:scale(.6) rotate(-25deg)}}
+.dhead .eyebrow{color:var(--dc)}
+.dhead h1{color:#fff;font-size:clamp(36px,5.2vw,66px);margin:0 0 14px}
+.dhead .desc{margin:0;color:#D6EBCB;font-size:17px;max-width:54ch}
+.dmeta{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.dmeta>*{display:inline-flex;align-items:baseline;gap:6px;padding:8px 15px;border:1px solid rgba(215,245,158,.24);border-radius:999px;font-size:14px;color:#E4F1DA;text-decoration:none;background:rgba(255,255,255,.04)}
+.dmeta b{font:500 20px/1 var(--serif);color:var(--dc)}
+.dmeta a:hover{background:rgba(255,255,255,.1)}
+.archf{position:relative;justify-self:end;width:100%;max-width:430px;animation:pgIn 1.2s var(--ease) .15s backwards}
+.archf::before{content:"";position:absolute;inset:16px -16px -16px 16px;border:1px solid color-mix(in srgb,var(--dc) 60%,transparent);border-radius:999px 999px 32px 32px}
+.arch{position:relative;margin:0;aspect-ratio:4/5;border-radius:999px 999px 32px 32px;overflow:hidden;background:var(--ecg) center 70%/280px 52px no-repeat,radial-gradient(100% 80% at 50% 10%,color-mix(in srgb,var(--dg) 55%,var(--deep)),var(--deep));box-shadow:0 40px 70px -40px rgba(0,0,0,.8);border:1px solid rgba(255,255,255,.14)}
+.arch>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:kb 24s ease-in-out infinite alternate}
+@keyframes kb{from{transform:scale(1.02)}to{transform:scale(1.14) translate(-2%,-1.5%)}}
+.arch.nofb>img{inset:18% 14% auto;width:72%;height:auto;object-fit:contain;animation:float 7s ease-in-out infinite;filter:drop-shadow(0 20px 30px rgba(0,0,0,.45))}
+.arch figcaption{position:absolute;left:0;right:0;bottom:0;padding:44px 22px 18px;background:linear-gradient(transparent,rgba(10,46,27,.92));font-size:13px;font-weight:600;letter-spacing:.06em;color:#E4F1DA;text-align:center}
+@media(max-width:820px){.dh2{grid-template-columns:minmax(0,1fr)}.archf{justify-self:center;max-width:340px;margin-top:10px}.archf:has(.nofb){display:none}}
+.dteam{margin-top:clamp(44px,6vw,72px);padding-top:clamp(28px,4vw,40px);border-top:1px solid rgba(215,245,158,.16)}
+.dteam .head{margin-bottom:24px}.dteam h2{color:#fff}.dteam .head p:not(.eyebrow){color:#BFD9B4}
+.dteam .pc{background:rgba(255,255,255,.05);border-color:rgba(215,245,158,.16);color:#fff}
+.dteam .pc figcaption span{color:#BFD9B4}.dteam .pc.lead{border-color:var(--dc)}.dteam .pc.lead::before{background:var(--dc)}.dteam .pc.lead figcaption span{color:var(--dc)}
+.dteam .pc:hover{box-shadow:0 28px 50px -30px rgba(0,0,0,.9)}
+.pn{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;padding-block:clamp(28px,4vw,48px)}
+.pn a{display:grid;gap:4px;padding:18px 22px;border:1px solid var(--line);border-radius:22px;text-decoration:none;color:var(--ink);transition:transform .4s var(--ease),box-shadow .4s var(--ease)}
+.pn a:hover{transform:translateY(-3px);box-shadow:var(--lift)}
+.pn a:last-child{text-align:right;justify-items:end}
+.pn small{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);font-weight:700}
+.pn span{display:flex;align-items:center;gap:10px;font:500 20px/1.2 var(--serif)}.pn img{width:36px;height:36px;object-fit:contain}
+@media(max-width:560px){.pn{grid-template-columns:minmax(0,1fr)}.pn a:last-child{text-align:left;justify-items:start}}
+.pk{display:grid;grid-template-columns:60px minmax(0,1fr);gap:18px;padding:18px;border:1px solid var(--line);border-radius:20px;background:var(--card);margin-bottom:12px;transition:border-color .3s,box-shadow .4s var(--ease)}
+.pk:hover{border-color:color-mix(in srgb,var(--grass) 55%,var(--line));box-shadow:0 18px 36px -28px rgba(10,46,27,.6)}
+.pk h3{font-size:19px;margin:0 0 6px}.pk p{margin:8px 0 6px;font-size:15px}
+.st{display:inline-flex;padding:2px 10px;border-radius:999px;font-size:12.5px;font-weight:700;white-space:nowrap;line-height:1.7}
+.st-Rencana{background:#E3E9FA;color:#1E3A8A}.st-Berjalan{background:#FFF0BF;color:#6B4700}.st-Terlaksana{background:#DCF2CF;color:#14532D}
+.month{font-size:22px;font-weight:500;margin:36px 0 14px;color:var(--accent);display:flex;align-items:center;gap:14px}.month::after{content:"";flex:1;height:1px;background:var(--line)}
+.filters{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:end;margin-bottom:8px}.filters label{min-width:min(100%,260px)}.filters .chips{margin:0}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:14px}
+.tile{position:relative;display:block;width:100%;aspect-ratio:4/3;border-radius:22px;overflow:hidden;border:0;padding:0;cursor:pointer;background:var(--forest);color:#fff;text-align:left;font:inherit}
+.tile img{width:100%;height:100%;object-fit:cover;display:block;transition:transform 1.2s var(--ease)}.tile:hover img{transform:scale(1.07)}
+.ph{position:absolute;inset:0;display:grid;place-items:center;padding-bottom:40px;font-size:13px;font-weight:600;color:var(--lime);background:var(--forest) var(--ecg) center/220px 42px}
+.cap{position:absolute;inset:auto 0 0 0;padding:34px 16px 14px;background:linear-gradient(transparent,rgba(10,46,27,.94));font-size:15px;font-weight:700;line-height:1.3}
+.cap small{display:block;font-weight:500;color:#CFE6C4;font-size:13px;margin-top:2px}
+dialog.lb{border:0;padding:0;border-radius:24px;max-width:min(920px,94vw);width:100%;background:var(--card);color:var(--ink)}
+dialog.lb[open]{animation:pgIn .45s var(--ease)}
+dialog.lb::backdrop{background:rgba(10,46,27,.8);backdrop-filter:blur(4px)}
+.lb img{display:block;width:100%;max-height:70vh;object-fit:contain;background:var(--deep)}
+.lb .lbt{padding:16px 20px 20px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:start}.lb h3{margin:0 0 4px}.lb p{margin:6px 0 0}
+.agenda-grid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:clamp(24px,3vw,40px);align-items:start}
+@media(max-width:900px){.agenda-grid{grid-template-columns:minmax(0,1fr)}}
+.cal{width:100%;height:clamp(480px,72vh,700px);border:1px solid var(--line);border-radius:24px;background:#fff;display:block}
+.notice{border:1.5px dashed var(--line);border-radius:24px;padding:clamp(22px,3vw,34px);background:var(--soft)}
+.banner{padding:14px 16px;border-radius:16px;background:#FFF0BF;color:#4D3300;margin:16px 0;display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+</style>
+
+<style>
+.narrow{max-width:520px}
+.card{border:1px solid var(--line);border-radius:24px;background:var(--card);padding:clamp(20px,3vw,32px)}
+.form{display:grid;gap:14px}
+.f{display:grid;gap:6px;font-weight:600;font-size:14px;align-content:start}.f small{font-weight:400;color:var(--muted);font-size:13px}
+input,select,textarea{font:16px/1.4 var(--sans);padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);width:100%;min-height:44px}
+textarea{min-height:104px;resize:vertical}input[readonly],select[disabled]{background:var(--soft);color:var(--muted)}
+.err{color:#C0392B;font-weight:600}
+.ahead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-bottom:10px}.ahead h1{margin:0 0 4px;font-size:clamp(30px,4vw,44px)}.ahead p{margin:0}
+.tabs{display:flex;gap:4px;flex-wrap:wrap;border-bottom:1px solid var(--line);margin:18px 0}
+.tab{min-height:44px;padding:10px 16px;border:0;border-bottom:3px solid transparent;background:none;color:var(--muted);font:700 15px var(--sans);cursor:pointer}
+.tab[aria-selected=true]{color:var(--ink);border-bottom-color:var(--grass)}
+.edtools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:8px}.edtools input{max-width:300px}
+.rows{display:grid;gap:10px;margin-top:12px}
+details.row{border:1px solid var(--line);border-radius:18px;background:var(--card)}
+details.row[open]{box-shadow:0 12px 30px -22px rgba(10,46,27,.6)}
+details.row>summary{list-style:none;display:flex;align-items:center;gap:12px;padding:10px 14px;cursor:pointer;min-height:60px}
+details.row>summary::-webkit-details-marker{display:none}
+.chev{margin-left:auto;color:var(--muted);transition:transform .15s}details[open] .chev{transform:rotate(180deg)}
+.sm{display:grid;line-height:1.3}.sm small{color:var(--muted);font-size:13px}
+.thumb{width:40px;height:40px;border-radius:12px;object-fit:cover;background:var(--soft);flex:none;display:grid;place-items:center;font:700 12px var(--sans);overflow:hidden}
+.rowbody{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;padding:6px 14px 16px}
+.rowbody.solo{padding:0}
+.full{grid-column:1/-1}
+@media(max-width:640px){.rowbody{grid-template-columns:minmax(0,1fr)}}
+.imgf{display:grid;grid-template-columns:76px minmax(0,1fr);gap:12px;align-items:center}
+.imgf .pv{width:76px;height:76px;border-radius:14px;background:var(--soft);object-fit:cover}
+.imgc{display:grid;gap:8px}.up{justify-self:start;min-height:40px;padding:8px 16px}
+.rowfoot{display:flex;justify-content:flex-end}
+.savebar{position:sticky;bottom:0;z-index:20;display:flex;flex-wrap:wrap;align-items:center;gap:10px;justify-content:flex-end;padding:12px max(5vw,16px);background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-top:1px solid var(--line)}
+.savebar .msg{margin-right:auto;font-size:14px;max-width:62ch}
+footer{position:relative;overflow:hidden;background:var(--deep);color:#CFE6C4;padding:64px 0 28px}
+footer::before{content:"";position:absolute;left:0;right:0;top:0;height:60px;background:var(--ecg) 0 center/320px 60px repeat-x;opacity:.18}
+footer .wrap{display:grid;grid-template-columns:minmax(0,1.5fr) repeat(2,minmax(0,1fr));gap:28px}
+footer h3{color:#fff;font-size:20px;margin-bottom:12px}footer a{color:var(--lime)}footer p{margin:0 0 8px}
+footer ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}footer li a{text-decoration:none}footer li a:hover{text-decoration:underline}
+.fbrand{display:flex;align-items:center;gap:14px;margin-bottom:14px}.fbrand img{width:56px;height:56px;object-fit:contain;background:#fff;border-radius:50%;padding:4px}.fbrand h3{margin:0}
+.copy{grid-column:1/-1;border-top:1px solid rgba(215,245,158,.16);padding-top:18px;font-size:13px;display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-between}
+@media(max-width:760px){footer .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+
+<main id="main"><section class="band"><div class="wrap"><p class="muted">Memuat website HMJK…</p></div></section></main>
+
+<footer><div class="wrap" id="foot"></div></footer>
+
+<dialog class="lb" id="lb" aria-label="Dokumentasi">
+  <div id="lbBody"></div>
+</dialog>
+
+<script>
+{
+const CONFIG = Object.assign({API_URL:"", ZONA_WAKTU:"Asia/Makassar"}, window.HMJK_CONFIG || {});
+/* Bersihkan URL dari spasi/karakter salah tempel (mis. "?" di depan), ambil mulai dari "http". */
+CONFIG.API_URL = (String(CONFIG.API_URL || "").match(/https?:\/\/\S+/) || [String(CONFIG.API_URL || "").trim()])[0];
+const DEMO = !String(CONFIG.API_URL || "").trim();
+
+/* ---------- DATA BAWAAN (dipakai di mode demo & sebelum database diisi) ---------- */
+const SEED = {
+  pengaturan: {
+    namaOrganisasi: "Himpunan Mahasiswa Jurusan Kedokteran",
+    singkatan: "HMJK",
+    kampus: "Fakultas Kedokteran dan Ilmu Kesehatan · UIN Alauddin Makassar",
+    kabinet: "Kabinet Simfoni",
+    periode: "2026",
+    jargon: "Hangat Bersua, Cerdas Berkarya",
+    visi: "Mewujudkan HMJK sebagai rumah bersama mahasiswa kedokteran UIN Alauddin Makassar yang hangat dalam kebersamaan, cerdas dalam berkarya, dan berlandaskan nilai-nilai Islam.",
+    misi: "Menguatkan kebersamaan dan rasa kekeluargaan antarmahasiswa kedokteran lintas angkatan.\nMengembangkan budaya akademik, penelitian, dan prestasi mahasiswa.\nMembina karakter dan kepemimpinan Islami dalam kehidupan berorganisasi.\nMengawal aspirasi dan kesejahteraan mahasiswa melalui kajian dan advokasi berbasis data.\nMenghadirkan manfaat ilmu kedokteran bagi masyarakat melalui pengabdian yang berkelanjutan.\nMemperluas jejaring dan kolaborasi dengan lembaga di dalam maupun di luar kampus.",
+    maknaKabinet: "Simfoni lahir dari banyak instrumen yang memainkan bagiannya masing-masing, namun berpadu menjadi satu harmoni. Begitu pula setiap departemen HMJK: perannya berbeda, iramanya satu.",
+    catatanVisiMisi: "Teks visi, misi, dan makna kabinet di atas masih contoh. Ganti dengan teks resmi melalui Mode Admin → Umum, lalu kosongkan catatan ini.",
+    alamat: "Kampus I UIN Alauddin Makassar, Jl. Sultan Alauddin No. 63, Makassar",
+    email: "", instagram: "hmjkuinam", tiktok: "hmjkuinam", kalenderId: "", logo: "logo/simfoni.webp", logoInti: "logo/inti.webp"
+  },
+  departemen: [
+    {"id": "danus", "singkatan": "DANUS", "nama": "Dana dan Usaha", "warna": "kuning", "urutan": "1", "instagram": "", "logo": "logo/danus.webp", "fotoBersama": "", "deskripsi": "Mengelola usaha mandiri dan penggalangan dana himpunan untuk menopang pembiayaan program kerja.", "tugas": "Menjalankan usaha mandiri himpunan\nMenggalang dana dan sponsor kegiatan\nMenyusun laporan pemasukan usaha"},
+    {"id": "jarkom", "singkatan": "JARKOM", "nama": "Jaringan dan Komunikasi", "warna": "rumput", "urutan": "2", "instagram": "", "logo": "logo/jarkom.webp", "fotoBersama": "foto/bersama-jarkom.webp", "deskripsi": "Mengelola arus informasi himpunan: media sosial, publikasi kegiatan, desain konten, dan arsip dokumentasi.", "tugas": "Mengelola media sosial dan publikasi resmi HMJK\nMendesain konten informasi dan poster kegiatan\nMengarsipkan dokumentasi foto dan video kegiatan"},
+    {"id": "pmb", "singkatan": "PMB", "nama": "Pengembangan Minat dan Bakat", "warna": "biru", "urutan": "3", "instagram": "", "logo": "logo/pmb.webp", "fotoBersama": "", "deskripsi": "Mewadahi minat olahraga, seni, dan kreativitas mahasiswa kedokteran agar berkembang menjadi prestasi.", "tugas": "Mewadahi minat olahraga, seni, dan kreativitas\nMenyelenggarakan kompetisi antarangkatan\nMengembangkan bakat mahasiswa menuju prestasi"},
+    {"id": "pengmas", "singkatan": "PENGMAS", "nama": "Pengabdian Masyarakat", "warna": "hutan", "urutan": "4", "instagram": "", "logo": "logo/pengmas.webp", "fotoBersama": "", "deskripsi": "Menyalurkan ilmu kedokteran untuk masyarakat melalui bakti sosial, penyuluhan kesehatan, donor darah, dan tanggap bencana.", "tugas": "Menyelenggarakan bakti sosial dan penyuluhan kesehatan\nMengadakan donor darah bersama mitra\nMenggerakkan aksi tanggap bencana"},
+    {"id": "kastrad", "singkatan": "KASTRAD", "nama": "Kajian Strategi dan Advokasi", "warna": "kuning", "urutan": "5", "instagram": "", "logo": "logo/kastrad.webp", "fotoBersama": "", "deskripsi": "Mengkaji isu kesehatan, pendidikan kedokteran, dan kebijakan kampus, lalu mengawal aspirasi mahasiswa melalui advokasi berbasis data.", "tugas": "Mengkaji isu kesehatan dan kebijakan pendidikan kedokteran\nMenampung serta mengawal aspirasi mahasiswa\nMenyelenggarakan School of Kastrad dan forum diskusi"},
+    {"id": "p2", "singkatan": "P2", "nama": "Pendidikan dan Penelitian", "warna": "rumput", "urutan": "6", "instagram": "", "logo": "logo/p2.webp", "fotoBersama": "foto/bersama-p2.webp", "deskripsi": "Menumbuhkan budaya akademik dan riset: belajar bersama, penulisan ilmiah, serta persiapan lomba dan olimpiade.", "tugas": "Mendukung kegiatan akademik dan belajar bersama\nMendorong budaya penelitian dan karya tulis ilmiah\nMemfasilitasi persiapan lomba dan olimpiade"},
+    {"id": "psdm", "singkatan": "PSDM", "nama": "Pengembangan Sumber Daya Manusia", "warna": "biru", "urutan": "7", "instagram": "", "logo": "logo/psdm.webp", "fotoBersama": "", "deskripsi": "Merancang kaderisasi dan pembinaan agar setiap pengurus dan anggota tumbuh menjadi pemimpin yang tangguh.", "tugas": "Merancang kaderisasi dan pembinaan anggota\nMeningkatkan kapasitas dan solidaritas pengurus\nMengevaluasi kinerja kepengurusan"},
+    {"id": "pikis", "singkatan": "PIKIS", "nama": "Pengembangan Ilmu dan Karakter Islam", "warna": "hutan", "urutan": "8", "instagram": "", "logo": "logo/pikis.webp", "fotoBersama": "foto/bersama-pikis.webp", "deskripsi": "Membina karakter Islami mahasiswa kedokteran melalui kajian, kuliah umum, dan peringatan hari besar Islam.", "tugas": "Menyelenggarakan kajian dan kuliah umum bertema kedokteran dan Islam\nMembina karakter Islami mahasiswa\nMengadakan peringatan hari besar Islam"},
+    {"id": "adm", "singkatan": "ADMIN", "nama": "Administrasi", "warna": "kuning", "urutan": "9", "instagram": "", "logo": "logo/adm.webp", "fotoBersama": "foto/bersama-adm.webp", "deskripsi": "Menjaga ketertiban surat-menyurat, arsip, notulensi, dan laporan kegiatan himpunan.", "tugas": "Mengelola surat-menyurat dan arsip organisasi\nMenyusun notulensi dan laporan kegiatan\nMenertibkan administrasi dan inventaris himpunan"},
+    {"id": "hublu", "singkatan": "HUBLU", "nama": "Hubungan Luar", "warna": "rumput", "urutan": "10", "instagram": "", "logo": "logo/hublu.webp", "fotoBersama": "", "deskripsi": "Membangun relasi dan kerja sama HMJK dengan himpunan lain, organisasi mahasiswa kedokteran, mitra, dan alumni.", "tugas": "Menjalin relasi dengan lembaga kemahasiswaan dan organisasi kedokteran\nMengelola kerja sama dengan mitra dan sponsor\nMewakili HMJK pada forum eksternal"}
+  ],
+  pengurus: [
+    {"id": "u1", "nama": "Ara Azzahra Ramadhani", "jabatan": "Ketua Umum", "departemen": "bph", "angkatan": "", "foto": "", "urutan": "1", "fotoZoom": ""},
+    {"id": "u2", "nama": "Ayesha Azzahra Parsa", "jabatan": "Sekretaris Umum", "departemen": "bph", "angkatan": "", "foto": "https://lh3.googleusercontent.com/d/1nWjYsU0drjLSNZU7OwtMYdjYp5ywYvq1=w600", "urutan": "2", "fotoZoom": "zoom"},
+    {"id": "u3", "nama": "Siti Nailah Fadhilah", "jabatan": "Wakil Sekretaris", "departemen": "bph", "angkatan": "", "foto": "https://lh3.googleusercontent.com/d/1AlSDsEYTdQLu1KlgoidnMalwnUyXXdJZ=w600", "urutan": "3", "fotoZoom": "zoom"},
+    {"id": "u4", "nama": "Safira Safar", "jabatan": "Bendahara Umum", "departemen": "bph", "angkatan": "", "foto": "https://lh3.googleusercontent.com/d/17UIkR76AOp0-gD1QBETXdXEr5CHsiRlv=w600", "urutan": "4", "fotoZoom": "zoom"},
+    {"id": "u5", "nama": "Andi Sri Rahmi Putri", "jabatan": "Wakil Bendahara", "departemen": "bph", "angkatan": "", "foto": "https://lh3.googleusercontent.com/d/1gL2YNXHPm7y1dPe4szmkPT35LeGcGVBG=w600", "urutan": "5", "fotoZoom": "zoom"},
+    {"id": "u6", "nama": "Nayla Jazila Anwar", "jabatan": "Ketua Departemen", "departemen": "danus", "angkatan": "", "foto": "", "urutan": "1", "fotoZoom": ""},
+    {"id": "u7", "nama": "Shinta Ramadhani", "jabatan": "Anggota", "departemen": "danus", "angkatan": "", "foto": "", "urutan": "2", "fotoZoom": ""},
+    {"id": "u8", "nama": "Maryam Melany", "jabatan": "Anggota", "departemen": "danus", "angkatan": "", "foto": "", "urutan": "3", "fotoZoom": ""},
+    {"id": "u9", "nama": "Andi Diara Nurfadhilah", "jabatan": "Anggota", "departemen": "danus", "angkatan": "", "foto": "", "urutan": "4", "fotoZoom": ""},
+    {"id": "u10", "nama": "Riska Ananda Naswa Multazam", "jabatan": "Anggota", "departemen": "danus", "angkatan": "", "foto": "", "urutan": "5", "fotoZoom": ""},
+    {"id": "u11", "nama": "A. Khaerunnisa Umar", "jabatan": "Anggota", "departemen": "danus", "angkatan": "", "foto": "", "urutan": "6", "fotoZoom": ""},
+    {"id": "u12", "nama": "Arsyi Aulia Az Zahra", "jabatan": "Ketua Departemen", "departemen": "jarkom", "angkatan": "", "foto": "https://lh3.googleusercontent.com/d/1sSbF47verfd8pyuyaDMjpB_JZdTtjbry=w600", "urutan": "1", "fotoZoom": "zoom"},
+    {"id": "u13", "nama": "Aisyah Nafhah Ariqoh Kahar Bakti", "jabatan": "Anggota", "departemen": "jarkom", "angkatan": "", "foto": "https://lh3.googleusercontent.com/d/103JrUrj4by1c9viLv-HsldCgErIHYqRn=w600", "urutan": "2", "fotoZoom": "zoom"},
+    {"id": "u14", "nama": "Arini Aulia Ma’rifah", "jabatan": "Anggota", "departemen": "jarkom", "angkatan": "", "foto": "https://lh3.googleusercontent.com/d/1lQ9tjLsgcDNFPPSZ7xK_oyHjOkB67cuE=w600", "urutan": "3", "fotoZoom": "zoom"},
+    {"id": "u15", "nama": "Mutmainnah Azzahra", "jabatan": "Anggota", "departemen": "jarkom", "angkatan": "", "foto": "https://lh3.googleusercontent.com/d/1JljalhyCEmUQ2srHiVXt4AiL3jg5I5Ix=w600", "urutan": "4", "fotoZoom": "zoom"},
+    {"id": "u16", "nama": "Busriyanti Basri", "jabatan": "Anggota", "departemen": "jarkom", "angkatan": "", "foto": "https://lh3.googleusercontent.com/d/1m1B9PD1z7oARGoyfyjr-bu3xTnEZr05i=w600", "urutan": "5", "fotoZoom": "zoom"},
+    {"id": "u17", "nama": "Annisa Azka", "jabatan": "Anggota", "departemen": "jarkom", "angkatan": "", "foto": "https://lh3.googleusercontent.com/d/114lv2NrdBJKkWlUW8QDTS3nr7Nega7n8=w600", "urutan": "6", "fotoZoom": "zoom"},
+    {"id": "u18", "nama": "Fathiyyah Zahra Jaya", "jabatan": "Anggota", "departemen": "jarkom", "angkatan": "", "foto": "https://lh3.googleusercontent.com/d/1C38DOJh6WVFm9k07-5Y79w64NJVyOADH=w600", "urutan": "7", "fotoZoom": "zoom"},
+    {"id": "u19", "nama": "Achmad Giffary Riyadh", "jabatan": "Ketua Departemen", "departemen": "pmb", "angkatan": "", "foto": "https://lh3.googleusercontent.com/d/12oKEWDakqmnWHS1AA70hiuvLHK6_pPUY=w600", "urutan": "1", "fotoZoom": "zoom"},
+    {"id": "u20", "nama": "Nabila Tasya Shafirah", "jabatan": "Anggota", "departemen": "pmb", "angkatan": "", "foto": "https://lh3.googleusercontent.com/d/1V0RyxHVvBxdm32sDC1ihZQhGHzibi3Ot=w600", "urutan": "2", "fotoZoom": "zoom"},
+    {"id": "u21", "nama": "Irzi Naezthezya Asr'laa Hutasuhut", "jabatan": "Anggota", "departemen": "pmb", "angkatan": "", "foto": "https://lh3.googleusercontent.com/d/1K2eq27ziO-AA6DmTd-0URdrfnkg_YHpD=w600", "urutan": "3", "fotoZoom": "zoom"},
+    {"id": "u22", "nama": "Andi Nabila Shafira Nur", "jabatan": "Anggota", "departemen": "pmb", "angkatan": "", "foto": "https://lh3.googleusercontent.com/d/1pOCuOA20Ip6HcPQ1fVSif3-IcTYhnr0l=w600", "urutan": "4", "fotoZoom": "zoom"},
+    {"id": "u23", "nama": "Tiara Agustirani", "jabatan": "Anggota", "departemen": "pmb", "angkatan": "", "foto": "https://lh3.googleusercontent.com/d/1E0G_ZahOr0ho0Ck3_C25fu4-YjgG_NGR=w600", "urutan": "5", "fotoZoom": "zoom"},
+    {"id": "u24", "nama": "Elrica Evelyna Annisa Purnomo", "jabatan": "Anggota", "departemen": "pmb", "angkatan": "", "foto": "https://lh3.googleusercontent.com/d/1_U3uE0GKrjVjJTruCo0yvz5Vkq3zBVdZ=w600", "urutan": "6", "fotoZoom": "zoom"},
+    {"id": "u25", "nama": "Ahmad Afif Ulhaq", "jabatan": "Ketua Departemen", "departemen": "pengmas", "angkatan": "", "foto": "", "urutan": "1", "fotoZoom": ""},
+    {"id": "u26", "nama": "Nurul Fidyah Asnawir", "jabatan": "Anggota", "departemen": "pengmas", "angkatan": "", "foto": "", "urutan": "2", "fotoZoom": ""},
+    {"id": "u27", "nama": "Andina Nur Maharani", "jabatan": "Anggota", "departemen": "pengmas", "angkatan": "", "foto": "", "urutan": "3", "fotoZoom": ""},
+    {"id": "u28", "nama": "Nikmatul Fauziah", "jabatan": "Anggota", "departemen": "pengmas", "angkatan": "", "foto": "", "urutan": "4", "fotoZoom": ""},
+    {"id": "u29", "nama": "Sita Mardatillah", "jabatan": "Anggota", "departemen": "pengmas", "angkatan": "", "foto": "", "urutan": "5", "fotoZoom": ""},
+    {"id": "u30", "nama": "Kinanti Rohma Aulia", "jabatan": "Anggota", "departemen": "pengmas", "angkatan": "", "foto": "", "urutan": "6", "fotoZoom": ""},
+    {"id": "u31", "nama": "Salsabila Eka Sabrina S", "jabatan": "Ketua Departemen", "departemen": "kastrad", "angkatan": "", "foto": "", "urutan": "1", "fotoZoom": ""},
+    {"id": "u32", "nama": "Andi Nirma Febriyani Nur Akbar", "jabatan": "Anggota", "departemen": "kastrad", "angkatan": "", "foto": "", "urutan": "2", "fotoZoom": ""},
+    {"id": "u33", "nama": "Afifah Amrin", "jabatan": "Anggota", "departemen": "kastrad", "angkatan": "", "foto": "", "urutan": "3", "fotoZoom": ""},
+    {"id": "u34", "nama": "Khaeri Safitrah Alimin", "jabatan": "Anggota", "departemen": "kastrad", "angkatan": "", "foto": "", "urutan": "4", "fotoZoom": ""},
+    {"id": "u35", "nama": "Qonita Amirah", "jabatan": "Anggota", "departemen": "kastrad", "angkatan": "", "foto": "", "urutan": "5", "fotoZoom": ""},
+    {"id": "u36", "nama": "Syatirah Nur Ramadhani Hamzah", "jabatan": "Anggota", "departemen": "kastrad", "angkatan": "", "foto": "", "urutan": "6", "fotoZoom": ""},
+    {"id": "u37", "nama": "Muh. Farid Apriansyah Naim", "jabatan": "Ketua Departemen", "departemen": "p2", "angkatan": "", "foto": "https://lh3.googleusercontent.com/d/1CLQ9EiOzecMpryoaYqWYmxESAV9Mewz2=w600", "urutan": "1", "fotoZoom": "zoom"},
+    {"id": "u38", "nama": "Naylah Amaliah Muslimin", "jabatan": "Anggota", "departemen": "p2", "angkatan": "", "foto": "https://lh3.googleusercontent.com/d/1avys6oFJ6TTF5vv0xFmN4PifKg-Qncrb=w600", "urutan": "2", "fotoZoom": "zoom"},
+    {"id": "u39", "nama": "Nibras Zaka Ramadhan Tawainella", "jabatan": "Anggota", "departemen": "p2", "angkatan": "", "foto": "https://lh3.googleusercontent.com/d/1iTftA5TQHOqLHuzX26X7wlI4m9ADhDD2=w600", "urutan": "3", "fotoZoom": "zoom"},
+    {"id": "u40", "nama": "Aisah Annisa Arrahimu", "jabatan": "Anggota", "departemen": "p2", "angkatan": "", "foto": "https://lh3.googleusercontent.com/d/1YFyAE8VbbnR3zTONAHJBDd4paHhsFV7P=w600", "urutan": "4", "fotoZoom": "zoom"},
+    {"id": "u41", "nama": "Andi Salsabila Zulfa", "jabatan": "Anggota", "departemen": "p2", "angkatan": "", "foto": "https://lh3.googleusercontent.com/d/1i_0y1ig-uXg-qEhz1UbCuRBVsh_HRAC4=w600", "urutan": "5", "fotoZoom": "zoom"},
+    {"id": "u42", "nama": "Al’zena Nurul Zahra", "jabatan": "Anggota", "departemen": "p2", "angkatan": "", "foto": "https://lh3.googleusercontent.com/d/10-6GcAamo8zerZcpdxRKEVIsl8NtR25n=w600", "urutan": "6", "fotoZoom": "zoom"},
+    {"id": "u43", "nama": "Besse Sakina", "jabatan": "Anggota", "departemen": "p2", "angkatan": "", "foto": "https://lh3.googleusercontent.com/d/1lM4FBJYnIhQ1k7bZz0xq_Raw9K6YsU90=w600", "urutan": "7", "fotoZoom": "zoom"},
+    {"id": "u44", "nama": "Adinda Nurul Azzahra", "jabatan": "Ketua Departemen", "departemen": "psdm", "angkatan": "", "foto": "", "urutan": "1", "fotoZoom": ""},
+    {"id": "u45", "nama": "Aqilah Nabila Syach RM", "jabatan": "Anggota", "departemen": "psdm", "angkatan": "", "foto": "", "urutan": "2", "fotoZoom": ""},
+    {"id": "u46", "nama": "Andi Auliani Astrid", "jabatan": "Anggota", "departemen": "psdm", "angkatan": "", "foto": "", "urutan": "3", "fotoZoom": ""},
+    {"id": "u47", "nama": "Naurah Salsabila Aiqa", "jabatan": "Anggota", "departemen": "psdm", "angkatan": "", "foto": "", "urutan": "4", "fotoZoom": ""},
+    {"id": "u48", "nama": "Salman Alfarisi M", "jabatan": "Anggota", "departemen": "psdm", "angkatan": "", "foto": "", "urutan": "5", "fotoZoom": ""},
+    {"id": "u49", "nama": "Andi Syafwan Khairan", "jabatan": "Anggota", "departemen": "psdm", "angkatan": "", "foto": "", "urutan": "6", "fotoZoom": ""},
+    {"id": "u50", "nama": "Firta Rezky Utami", "jabatan": "Anggota", "departemen": "psdm", "angkatan": "", "foto": "", "urutan": "7", "fotoZoom": ""},
+    {"id": "u51", "nama": "A. Rifat Rezha Mayorga", "jabatan": "Ketua Departemen", "departemen": "pikis", "angkatan": "", "foto": "https://lh3.googleusercontent.com/d/12QUNhqBhojkfeIGZLacXrLcARwIWYuXk=w600", "urutan": "1", "fotoZoom": "zoom"},
+    {"id": "u52", "nama": "Khairani Mafaza", "jabatan": "Anggota", "departemen": "pikis", "angkatan": "", "foto": "https://lh3.googleusercontent.com/d/1aPdy4oCMGHSkBjxIVV-4o3uZG9rqlvC2=w600", "urutan": "2", "fotoZoom": "zoom"},
+    {"id": "u53", "nama": "Naurah Fadhilah Asikin", "jabatan": "Anggota", "departemen": "pikis", "angkatan": "", "foto": "https://lh3.googleusercontent.com/d/1IJk_d0RMVWAlSpyeu5af60-lY-ef1LwC=w600", "urutan": "3", "fotoZoom": "zoom"},
+    {"id": "u54", "nama": "Huriyah Putri Irdianty", "jabatan": "Anggota", "departemen": "pikis", "angkatan": "", "foto": "https://lh3.googleusercontent.com/d/1Wqf6qw51pp7fGGDXWe6UupKpdDa1OTlD=w600", "urutan": "4", "fotoZoom": "zoom"},
+    {"id": "u55", "nama": "Ahmad Zaki", "jabatan": "Anggota", "departemen": "pikis", "angkatan": "", "foto": "https://lh3.googleusercontent.com/d/1CzU4uzmVJltbgivedjVB_sTDu_Rt03km=w600", "urutan": "5", "fotoZoom": "zoom"},
+    {"id": "u56", "nama": "Siti Uswatun Hasanah", "jabatan": "Anggota", "departemen": "pikis", "angkatan": "", "foto": "https://lh3.googleusercontent.com/d/1fO3M57Jpvdex_ylS1rMx0FpkBlWj5R7C=w600", "urutan": "6", "fotoZoom": "zoom"},
+    {"id": "u57", "nama": "Nur Khalisah Rafiuddin", "jabatan": "Ketua Departemen", "departemen": "adm", "angkatan": "", "foto": "", "urutan": "1", "fotoZoom": ""},
+    {"id": "u58", "nama": "A. Rifqatul Azizah Makmur", "jabatan": "Anggota", "departemen": "adm", "angkatan": "", "foto": "https://lh3.googleusercontent.com/d/1AqQ_zkXdHBGKDCmoKLYEPCY7Cw6m6wB8=w600", "urutan": "2", "fotoZoom": "zoom"},
+    {"id": "u59", "nama": "Besse Aminah Longi", "jabatan": "Anggota", "departemen": "adm", "angkatan": "", "foto": "https://lh3.googleusercontent.com/d/1TxTb0WyfPWVZBpObJkFNvksErdzEyt0c=w600", "urutan": "3", "fotoZoom": "zoom"},
+    {"id": "u60", "nama": "A. Humaerah Maharani", "jabatan": "Anggota", "departemen": "adm", "angkatan": "", "foto": "", "urutan": "4", "fotoZoom": ""},
+    {"id": "u61", "nama": "Muthiah Salma Khatima", "jabatan": "Anggota", "departemen": "adm", "angkatan": "", "foto": "https://lh3.googleusercontent.com/d/1DsCRmkMAOsHpbURvZn4mJdM-f6FteFFF=w600", "urutan": "5", "fotoZoom": "zoom"},
+    {"id": "u62", "nama": "Najwa Nabilah Hasan", "jabatan": "Ketua Departemen", "departemen": "hublu", "angkatan": "", "foto": "https://lh3.googleusercontent.com/d/1_zWixfdKG0KQpn88Q3orXu5_guBj2iyZ=w600", "urutan": "1", "fotoZoom": "zoom"},
+    {"id": "u63", "nama": "Sitti Asiilah maitsha A", "jabatan": "Anggota", "departemen": "hublu", "angkatan": "", "foto": "", "urutan": "2", "fotoZoom": ""},
+    {"id": "u64", "nama": "Nayla Aulika Mutmainnah", "jabatan": "Anggota", "departemen": "hublu", "angkatan": "", "foto": "", "urutan": "3", "fotoZoom": ""},
+    {"id": "u65", "nama": "Anisa Amiruddin", "jabatan": "Anggota", "departemen": "hublu", "angkatan": "", "foto": "", "urutan": "4", "fotoZoom": ""},
+    {"id": "u66", "nama": "Ahmad Mushlih Syahputra", "jabatan": "Anggota", "departemen": "hublu", "angkatan": "", "foto": "", "urutan": "5", "fotoZoom": ""},
+    {"id": "d1", "nama": "Muhammad Anhar Rasyid, S.Ked.", "jabatan": "Dewan Pertimbangan Organisasi", "departemen": "dpo", "angkatan": "", "foto": "https://lh3.googleusercontent.com/d/15K93tZ1pQc42WnY28J4GCmFSRgNXJuc8=w600", "urutan": "1", "fotoZoom": ""},
+    {"id": "d2", "nama": "Fadhillah Nasywa Az Zahra, S.Ked.", "jabatan": "Dewan Pertimbangan Organisasi", "departemen": "dpo", "angkatan": "", "foto": "https://lh3.googleusercontent.com/d/1m-ldnzEWQa2vcWNHq2K4Llemq5NNXvPL=w600", "urutan": "2", "fotoZoom": ""},
+    {"id": "d3", "nama": "Andi Muh. Adrian Sufardiman", "jabatan": "Dewan Pertimbangan Organisasi", "departemen": "dpo", "angkatan": "", "foto": "https://lh3.googleusercontent.com/d/1rtd-hsxvwLply0ZMgBUlIyBp0zD-BqD-=w600", "urutan": "3", "fotoZoom": ""},
+    {"id": "d4", "nama": "Andi Inayah Iqbal", "jabatan": "Dewan Pertimbangan Organisasi", "departemen": "dpo", "angkatan": "", "foto": "https://lh3.googleusercontent.com/d/1e3Ey5xuW1i9ecpuRmI4sDHO74CvE7gxb=w600", "urutan": "4", "fotoZoom": ""},
+    {"id": "d5", "nama": "Ahmad Fauzy", "jabatan": "Dewan Pertimbangan Organisasi", "departemen": "dpo", "angkatan": "", "foto": "https://lh3.googleusercontent.com/d/1Vu9a0ONKTTIck_xdQc_u4Z_oq44uxDS7=w600", "urutan": "5", "fotoZoom": ""}
+  ],
+  proker: [
+    {"id": "k1", "nama": "Fun Train HMJK", "departemen": "bph", "tanggalMulai": "2026-06-19", "tanggalSelesai": "2026-06-20", "status": "Terlaksana", "tempat": "Vahalla House Tanjung", "pj": "Ara Azzahra Ramadhani", "deskripsi": "Pelatihan dan bonding seluruh pengurus (66 orang): pemaparan materi, FGD, bonding session, dan evaluasi bulanan untuk mempererat hubungan antarpengurus serta menambah wawasan kesekretariatan dan keuangan.", "eventId": ""},
+    {"id": "k2", "nama": "Rapat Koordinasi Program Kerja bersama Pimpinan Prodi", "departemen": "bph", "tanggalMulai": "2026-05-09", "tanggalSelesai": "", "status": "Terlaksana", "tempat": "Aula PSPD Kampus 1", "pj": "Ara Azzahra Ramadhani", "deskripsi": "Pemaparan visi, misi, struktur, program kerja, dan timeline setiap departemen kepada pimpinan Program Studi Pendidikan Dokter.", "eventId": ""},
+    {"id": "k3", "nama": "SSC (Secretary: Sharing is Caring)", "departemen": "bph", "tanggalMulai": "2026-06-19", "tanggalSelesai": "", "status": "Terlaksana", "tempat": "Vahalla House Tanjung", "pj": "Ayesha Azzahra Parsa", "deskripsi": "Berbagi ilmu kesekretariatan kepada pengurus tentang alur perizinan dan persuratan terbaru, dirangkaikan dengan Fun Train.", "eventId": ""},
+    {"id": "k4", "nama": "Adduction (Administrative Education)", "departemen": "bph", "tanggalMulai": "", "tanggalSelesai": "", "status": "Berjalan", "tempat": "Daring (Zoom)", "pj": "Siti Nailah Fadhilah", "deskripsi": "Edukasi administrasi bagi sekretaris kepanitiaan agar memahami alur surat-menyurat himpunan.", "eventId": ""},
+    {"id": "k5", "nama": "Bendahara Berbagi (BERBI)", "departemen": "bph", "tanggalMulai": "2026-06-19", "tanggalSelesai": "", "status": "Terlaksana", "tempat": "Vahalla House Tanjung", "pj": "Safira Safar", "deskripsi": "Berbagi ilmu kebendaharaan kepada pengurus, dirangkaikan dengan Fun Train.", "eventId": ""},
+    {"id": "k6", "nama": "Kontribusi Insan (KOIN)", "departemen": "bph", "tanggalMulai": "", "tanggalSelesai": "", "status": "Berjalan", "tempat": "", "pj": "Andi Sri Rahmi Putri", "deskripsi": "Pengelolaan iuran pengurus HMJK sesuai format dan target pembayaran.", "eventId": ""},
+    {"id": "k7", "nama": "Buku Pedoman Kebendaharaan", "departemen": "bph", "tanggalMulai": "", "tanggalSelesai": "", "status": "Terlaksana", "tempat": "", "pj": "Safira Safar, Andi Sri Rahmi Putri", "deskripsi": "Penyusunan dan sosialisasi buku pedoman kebendaharaan HMJK.", "eventId": ""},
+    {"id": "k8", "nama": "Kunjungan Kerja BEM/HMJ", "departemen": "hublu", "tanggalMulai": "2026-04-18", "tanggalSelesai": "", "status": "Terlaksana", "tempat": "UIN Alauddin, Makassar, Ambon, dan daring", "pj": "Ahmad Mushlih Syahputra, Nayla Aulika Mutmainnah", "deskripsi": "Studi banding dan silaturahmi antarlembaga mahasiswa kedokteran: BEM FK UNIBOS (18 April, 85 peserta), BEM FK UNTAD (3 Juli), BEM FK UNPATTI (3 Agustus), DEMA FK UIN Jakarta (16 Agustus, daring), dan BEM FK Usakti (22 Agustus, daring).", "eventId": ""},
+    {"id": "k9", "nama": "Delegation Affairs", "departemen": "hublu", "tanggalMulai": "2026-02-03", "tanggalSelesai": "", "status": "Terlaksana", "tempat": "Berbagai lokasi", "pj": "St. Asiilah Maitsha A., Anisa Amiruddin", "deskripsi": "Pengurusan proposal dan administrasi delegasi mahasiswa ke kegiatan eksternal, antara lain LKMM-Nas, IMSS, Pinisi Quiz, NCFS, Musyawarah Kerja Wilayah, IPPMIM Cup, IYIS 2026, Faisal Majied Cup, dan Indonesian Gives Back ISMKI.", "eventId": ""},
+    {"id": "k10", "nama": "Collaboration Network", "departemen": "hublu", "tanggalMulai": "2026-03-01", "tanggalSelesai": "", "status": "Berjalan", "tempat": "Daring dan Asrama Haji", "pj": "Najwa Nabilah Hasan dan anggota Hublu", "deskripsi": "Membangun jejaring dan kerja sama, termasuk keikutsertaan dalam tenderisasi ISMKI Wilayah 4 (132 peserta) dan kerja sama dengan YAPINDO.", "eventId": ""},
+    {"id": "k11", "nama": "Rapat Triwulan dan Awards Day", "departemen": "adm", "tanggalMulai": "2026-05-23", "tanggalSelesai": "", "status": "Berjalan", "tempat": "Kopi Bundu dan daring", "pj": "Nur Khalisah Rafiuddin, Besse Aminah Longi", "deskripsi": "Rapat evaluasi triwulan seluruh pengurus disertai penghargaan bagi pengurus berprestasi. Triwulan 1 pada 23 Mei 2026, triwulan 2 pada 19 September 2026.", "eventId": ""},
+    {"id": "k12", "nama": "KPI (Key Performance Indicator)", "departemen": "adm", "tanggalMulai": "", "tanggalSelesai": "", "status": "Berjalan", "tempat": "Google Spreadsheet", "pj": "Nur Khalisah Rafiuddin dan anggota Administrasi", "deskripsi": "Pemantauan capaian program kerja seluruh departemen setiap bulan melalui lembar KPI Simfoni.", "eventId": ""},
+    {"id": "k13", "nama": "SERA (Simfoni Evaluation & Raport Assessment)", "departemen": "adm", "tanggalMulai": "2026-05-23", "tanggalSelesai": "", "status": "Berjalan", "tempat": "", "pj": "A. Rifqatul Azizah Makmur, A. Humaerah Maharani, Muthiah Salma Khatima", "deskripsi": "Rapor evaluasi berkala untuk meningkatkan kualitas kinerja pengurus.", "eventId": ""},
+    {"id": "k14", "nama": "Desa Binaan", "departemen": "pengmas", "tanggalMulai": "2026-03-25", "tanggalSelesai": "", "status": "Berjalan", "tempat": "Desa Bontokanang, Galesong, Takalar", "pj": "Ahmad Afif Ulhaq, Nurul Fidyah Asnawir", "deskripsi": "Pembinaan kesehatan masyarakat Desa Bontokanang: survei dan asesmen masalah kesehatan (stunting, campak, kecacingan, PHBS), penyuluhan, serta kegiatan di posyandu.", "eventId": ""},
+    {"id": "k15", "nama": "Mediaxis", "departemen": "pengmas", "tanggalMulai": "2026-03-11", "tanggalSelesai": "", "status": "Terlaksana", "tempat": "Panti Asuhan Setia Karya dan Aula PSPD", "pj": "Sita Mardatillah, Nikmatul Fauziah", "deskripsi": "Aksi sosial dan edukasi kesehatan: Ramadhan Berkah (11 Maret), Donor Darah bersama PMI (18 April, 66 peserta), serta penyuluhan cuci tangan dan kebersihan gigi bersama PIKIS (6 Juni).", "eventId": ""},
+    {"id": "k16", "nama": "Rescue", "departemen": "pengmas", "tanggalMulai": "2026-03-03", "tanggalSelesai": "", "status": "Berjalan", "tempat": "Instagram dan TikTok HMJK", "pj": "Kinanti Rohma Aulia, Andina Nur Maharani", "deskripsi": "Seri video edukasi kesehatan untuk masyarakat luas; seri kedua berkolaborasi dengan Departemen P2.", "eventId": ""},
+    {"id": "k17", "nama": "Furosemide", "departemen": "p2", "tanggalMulai": "2026-02-21", "tanggalSelesai": "", "status": "Berjalan", "tempat": "Daring dan kelas angkatan 2025", "pj": "Andi Salsabila Zulfa, Nibras Zaka Ramadhan T., Aisah Annisa Arrahimu", "deskripsi": "Tentiran bagi mahasiswa angkatan 2025: pengenalan materi blok semester 2, tentamen teori, pengenalan KTI, serta mekanisme CSL dan PBL.", "eventId": ""},
+    {"id": "k18", "nama": "Alauddin Biomedical Olympiad (ABO)", "departemen": "p2", "tanggalMulai": "2026-07-18", "tanggalSelesai": "2026-07-26", "status": "Terlaksana", "tempat": "", "pj": "Muh. Farid Apriansyah Naim dan tim P2", "deskripsi": "Olimpiade biomedis HMJK yang berlangsung empat hari (18, 19, 25, dan 26 Juli 2026) dan didaftarkan ke Puspresnas.", "eventId": ""},
+    {"id": "k19", "nama": "Medulla Mastermind", "departemen": "p2", "tanggalMulai": "2026-03-19", "tanggalSelesai": "", "status": "Berjalan", "tempat": "Instagram dan TikTok HMJK", "pj": "Al’zena Nurul Zahra, Naylah Amaliah Muslimin, Besse Sakina", "deskripsi": "Konten edukasi kesehatan berupa infografis dan video, misalnya mudik sehat, GBS, malaria, dan materi CSL.", "eventId": ""},
+    {"id": "k20", "nama": "MVP", "departemen": "p2", "tanggalMulai": "2026-03-01", "tanggalSelesai": "", "status": "Berjalan", "tempat": "Instagram HMJK", "pj": "Muh. Farid Apriansyah Naim, Besse Sakina", "deskripsi": "Info lomba bulanan dan pendampingan delegasi lomba ilmiah mahasiswa.", "eventId": ""},
+    {"id": "k21", "nama": "Operasi Appendiks", "departemen": "p2", "tanggalMulai": "2026-03-06", "tanggalSelesai": "", "status": "Berjalan", "tempat": "Google Docs", "pj": "Muh. Farid Apriansyah Naim dan tim P2", "deskripsi": "Penyusunan rangkuman materi perkuliahan (blok BM 3 dan MDP) sebagai bahan belajar mahasiswa.", "eventId": ""},
+    {"id": "k22", "nama": "PIKSIE", "departemen": "pikis", "tanggalMulai": "2026-03-11", "tanggalSelesai": "", "status": "Berjalan", "tempat": "Panti asuhan di Makassar", "pj": "Khairani Mafaza", "deskripsi": "Kegiatan berbagi dan pembinaan keislaman di panti asuhan (Maret dan Juni 2026).", "eventId": ""},
+    {"id": "k23", "nama": "GAZA (Gerakan Hafal Juz ’Amma)", "departemen": "pikis", "tanggalMulai": "2026-03-03", "tanggalSelesai": "", "status": "Berjalan", "tempat": "Kampus 1 UIN Alauddin dan daring", "pj": "Siti Uswatun Hasanah", "deskripsi": "Setoran hafalan Juz ’Amma setiap bulan bagi mahasiswa, diikuti sekitar 85 peserta.", "eventId": ""},
+    {"id": "k24", "nama": "Layalil Kahfi", "departemen": "pikis", "tanggalMulai": "2026-03-06", "tanggalSelesai": "", "status": "Berjalan", "tempat": "Daring (Zoom)", "pj": "Huriyah Putri Irdianty", "deskripsi": "Pembacaan Surah Al-Kahfi bersama secara daring setiap pekan, diikuti 69–90 peserta.", "eventId": ""},
+    {"id": "k25", "nama": "Shiyamul Mubarak", "departemen": "pikis", "tanggalMulai": "2026-03-12", "tanggalSelesai": "", "status": "Terlaksana", "tempat": "Masjid Kampus 1 UIN Alauddin", "pj": "A. Rifat Rezha Mayorga, Naurah Fadhilah Asikin", "deskripsi": "Program Ramadhan: kuliah umum “Peran Dokter Muslim di Era AI”, zikir, doa, dan buka puasa bersama (90 peserta).", "eventId": ""},
+    {"id": "k26", "nama": "Khairul Ummah (BIL 1)", "departemen": "psdm", "tanggalMulai": "2026-03-07", "tanggalSelesai": "", "status": "Terlaksana", "tempat": "Kampus 1, kelas angkatan 2025", "pj": "Andi Auliani Astrid", "deskripsi": "Basic Islamic Leadership tahap 1 untuk mahasiswa baru (7, 14, dan 15 Maret 2026; 85 peserta): dasar organisasi, peran mahasiswa, dan FGD.", "eventId": ""},
+    {"id": "k27", "nama": "Khairul Ummah (BIL 2)", "departemen": "psdm", "tanggalMulai": "2026-06-06", "tanggalSelesai": "", "status": "Terlaksana", "tempat": "Kampus 1, kelas angkatan 2024", "pj": "Andi Auliani Astrid", "deskripsi": "Basic Islamic Leadership tahap 2 (6, 7, dan 13 Juni 2026; 82 peserta).", "eventId": ""},
+    {"id": "k28", "nama": "Emergensi", "departemen": "psdm", "tanggalMulai": "2026-03-02", "tanggalSelesai": "", "status": "Terlaksana", "tempat": "Kampus 1, kelas angkatan 2025", "pj": "Salman Alfarisi M", "deskripsi": "Evaluasi pekanan perkembangan mahasiswa baru angkatan 2025 untuk mengenali kendala akademik dan nonakademik.", "eventId": ""},
+    {"id": "k29", "nama": "Diagnosa", "departemen": "psdm", "tanggalMulai": "2026-03-31", "tanggalSelesai": "", "status": "Berjalan", "tempat": "Kampus 1, kelas angkatan 2025", "pj": "Naurah Salsabila Aiqa", "deskripsi": "Pemeriksaan kedisiplinan dan kelengkapan atribut mahasiswa baru disertai pemberian reward bagi yang tertib.", "eventId": ""},
+    {"id": "k30", "nama": "Rapor Maba", "departemen": "psdm", "tanggalMulai": "", "tanggalSelesai": "", "status": "Berjalan", "tempat": "", "pj": "Andi Syafwan Khairan dan tim PSDM", "deskripsi": "Rapor evaluasi mahasiswa baru setiap tiga bulan sebagai bahan pembinaan.", "eventId": ""},
+    {"id": "k31", "nama": "Orienta", "departemen": "psdm", "tanggalMulai": "", "tanggalSelesai": "", "status": "Rencana", "tempat": "", "pj": "Andi Syafwan Khairan", "deskripsi": "", "eventId": ""},
+    {"id": "k32", "nama": "HMJK Store", "departemen": "danus", "tanggalMulai": "2026-03-11", "tanggalSelesai": "", "status": "Terlaksana", "tempat": "Kampus 1 UIN Alauddin", "pj": "Nayla Jazila Anwar, A. Khaerunnisa Umar", "deskripsi": "Pengadaan PDH pengurus dan produk himpunan untuk menambah pemasukan HMJK.", "eventId": ""},
+    {"id": "k33", "nama": "Danuslicious", "departemen": "danus", "tanggalMulai": "2026-03-31", "tanggalSelesai": "", "status": "Berjalan", "tempat": "Kampus 1 UIN Alauddin", "pj": "Maryam Melany, Shinta Ramadhani", "deskripsi": "Penjualan kue dan makan siang secara pre-order untuk menambah dana himpunan.", "eventId": ""},
+    {"id": "k34", "nama": "Entrepreneur Space", "departemen": "danus", "tanggalMulai": "2026-09-09", "tanggalSelesai": "", "status": "Terlaksana", "tempat": "Kampus 1 UIN Alauddin", "pj": "Nayla Jazila Anwar, Maryam Melany, A. Khaerunnisa Umar", "deskripsi": "Ruang wirausaha untuk memasarkan produk kepada mahasiswa PSPD.", "eventId": ""},
+    {"id": "k35", "nama": "Bazar Rutin (BATIN)", "departemen": "danus", "tanggalMulai": "2026-06-27", "tanggalSelesai": "", "status": "Terlaksana", "tempat": "Simetri Cafe", "pj": "Andi Diara Nurfadhilah, Riska Ananda Naswa Multazam", "deskripsi": "Bazar untuk menambah pemasukan sekaligus bersilaturahmi dengan HMJ lain (70 peserta).", "eventId": ""},
+    {"id": "k36", "nama": "Fodium", "departemen": "danus", "tanggalMulai": "", "tanggalSelesai": "", "status": "Terlaksana", "tempat": "", "pj": "Riska Ananda Naswa Multazam, Andi Diara Nurfadhilah, Shinta Ramadhani", "deskripsi": "Forum diskusi kewirausahaan bersama narasumber.", "eventId": ""},
+    {"id": "k37", "nama": "AMSCA", "departemen": "pmb", "tanggalMulai": "2026-03-29", "tanggalSelesai": "", "status": "Terlaksana", "tempat": "Aroeppala Futsal, CPI, dan Kampus 1", "pj": "Tiara Agustirani, Nabila Tasya Shafirah, Andi Nabila Shafira Nur", "deskripsi": "Kegiatan olahraga dan seni antarangkatan: futsal, badminton, lari, tari, drama, dan paduan suara.", "eventId": ""},
+    {"id": "k38", "nama": "ACTION", "departemen": "pmb", "tanggalMulai": "2026-02-08", "tanggalSelesai": "", "status": "Terlaksana", "tempat": "Berbagai lokasi", "pj": "Andi Nabila Shafira Nur, Elrica Evelyna Annisa Purnomo, Nabila Tasya Shafirah", "deskripsi": "Pengiriman delegasi mahasiswa ke kompetisi olahraga dan seni, seperti badminton di UNISMUH, White Coat Padel Tournament, NCFS, dan paduan suara.", "eventId": ""},
+    {"id": "k39", "nama": "AMC (Alauddin Medical Competition)", "departemen": "pmb", "tanggalMulai": "2026-07-25", "tanggalSelesai": "2026-08-02", "status": "Terlaksana", "tempat": "Daring dan GOR Pemuda", "pj": "Achmad Giffary Riyadh, Nabila Tasya Shafirah, Irzi Naezthezya Asr’laa Hutasuhut", "deskripsi": "Kompetisi mahasiswa kedokteran: esai, video edukasi, Mobile Legends, dan futsal dengan total 327 peserta (25–26 Juli dan 1–2 Agustus 2026).", "eventId": ""},
+    {"id": "k40", "nama": "Liga Angkatan", "departemen": "pmb", "tanggalMulai": "2026-10-10", "tanggalSelesai": "2026-10-24", "status": "Terlaksana", "tempat": "Kampus 1 dan beberapa arena olahraga di Makassar", "pj": "Irzi Naezthezya Asr’laa Hutasuhut, Tiara Agustirani", "deskripsi": "Kompetisi olahraga antarangkatan mahasiswa Pendidikan Dokter untuk menumbuhkan sportivitas dan kebersamaan.", "eventId": ""},
+    {"id": "k41", "nama": "IPK (Introduction Profile Kabinet)", "departemen": "jarkom", "tanggalMulai": "", "tanggalSelesai": "", "status": "Terlaksana", "tempat": "Instagram, TikTok, dan YouTube HMJK", "pj": "Arsyi Aulia Az Zahra, Busriyanti Basri, Annisa Azka", "deskripsi": "Video profil Kabinet Simfoni sebagai media pengenalan kabinet.", "eventId": ""},
+    {"id": "k42", "nama": "Jejak Simfoni", "departemen": "jarkom", "tanggalMulai": "2026-02-03", "tanggalSelesai": "", "status": "Berjalan", "tempat": "Instagram dan TikTok @hmjkuinam", "pj": "Arsyi Aulia Az Zahra dan anggota Jarkom", "deskripsi": "Publikasi kegiatan dan konten seluruh departemen di media sosial HMJK.", "eventId": ""},
+    {"id": "k43", "nama": "Narasi Medika", "departemen": "jarkom", "tanggalMulai": "", "tanggalSelesai": "", "status": "Berjalan", "tempat": "Website HMJK", "pj": "Arsyi Aulia Az Zahra, Fathiyyah Zahra Jaya, Arini Aulia Ma’rifah", "deskripsi": "Pengembangan website resmi HMJK sebagai pusat informasi himpunan.", "eventId": ""},
+    {"id": "k44", "nama": "Kastrad on Media", "departemen": "kastrad", "tanggalMulai": "2026-02-19", "tanggalSelesai": "", "status": "Terlaksana", "tempat": "Instagram HMJK", "pj": "Qonita Amirah, Salsabila Eka Sabrina S", "deskripsi": "Kajian isu kesehatan terkini di media sosial, seperti polemik dokter ASN dan kasus campak.", "eventId": ""},
+    {"id": "k45", "nama": "Formula", "departemen": "kastrad", "tanggalMulai": "2026-01-22", "tanggalSelesai": "", "status": "Berjalan", "tempat": "Google Form", "pj": "Andi Nirma Febriyani Nur Akbar, Salsabila Eka Sabrina S", "deskripsi": "Penjaringan aspirasi mahasiswa PSPD secara berkala untuk direkap dan ditindaklanjuti.", "eventId": ""},
+    {"id": "k46", "nama": "Kastrium", "departemen": "kastrad", "tanggalMulai": "2026-02-19", "tanggalSelesai": "", "status": "Berjalan", "tempat": "Media HMJK", "pj": "Syatirah Nur Ramadhani Hamzah, Salsabila Eka Sabrina S", "deskripsi": "Kanal publikasi hasil kajian dan kegiatan Departemen Kastrad.", "eventId": ""},
+    {"id": "k47", "nama": "School of Kastrad", "departemen": "kastrad", "tanggalMulai": "2026-05-01", "tanggalSelesai": "2026-05-02", "status": "Terlaksana", "tempat": "Aula PSPD dan Gedung Anatomi lt. 2", "pj": "Afifah Amrin, Salsabila Eka Sabrina S", "deskripsi": "Pelatihan dasar kajian strategis dan advokasi bagi mahasiswa baru (83 peserta), disertai penyusunan Buku Arah Gerakan.", "eventId": ""},
+    {"id": "k48", "nama": "Kastrad on the Road", "departemen": "kastrad", "tanggalMulai": "2026-02-10", "tanggalSelesai": "", "status": "Berjalan", "tempat": "Gedung Internasional Unhas", "pj": "Khaeri Safitrah Alimin, Salsabila Eka Sabrina S", "deskripsi": "Diskusi publik dan kolaborasi kajian bersama mahasiswa Unhas (±40 peserta).", "eventId": ""},
+    {"id": "k49", "nama": "Podcast Kastrad", "departemen": "kastrad", "tanggalMulai": "", "tanggalSelesai": "", "status": "Rencana", "tempat": "", "pj": "Qonita Amirah, Salsabila Eka Sabrina S", "deskripsi": "Podcast kajian isu kesehatan bersama narasumber.", "eventId": ""}
+  ],
+  dokumentasi: [
+    {"id": "g1", "judul": "School of Kastrad 2026", "departemen": "kastrad", "tanggal": "2026-05-01", "gambar": "", "keterangan": "Pelatihan dasar kajian strategis dan advokasi di Aula PSPD."},
+    {"id": "g2", "judul": "Donor Darah 2026", "departemen": "pengmas", "tanggal": "2026-04-18", "gambar": "", "keterangan": "Donor darah bersama PMI di Aula PSPD, rangkaian Mediaxis."},
+    {"id": "g3", "judul": "Kuliah Umum dan Ifthar Bersama", "departemen": "pikis", "tanggal": "2026-03-12", "gambar": "", "keterangan": "Shiyamul Mubarak: kuliah umum Peran Dokter Muslim di Era AI."},
+    {"id": "g4", "judul": "Khairul Ummah (BIL 1)", "departemen": "psdm", "tanggal": "2026-03-07", "gambar": "", "keterangan": "Basic Islamic Leadership tahap 1 untuk mahasiswa baru."},
+    {"id": "g5", "judul": "Fun Train HMJK", "departemen": "bph", "tanggal": "2026-06-19", "gambar": "", "keterangan": "Pelatihan dan bonding seluruh pengurus di Vahalla House Tanjung."},
+    {"id": "g6", "judul": "AMC 2026", "departemen": "pmb", "tanggal": "2026-07-25", "gambar": "", "keterangan": "Alauddin Medical Competition."},
+    {"id": "f1", "judul": "Foto bersama Sekretaris Umum dan Wakil Sekretaris", "departemen": "bph", "tanggal": "", "gambar": "https://lh3.googleusercontent.com/d/1iEhVd1UAxX8im1gJGSu71IbJr9wjV-fJ=w600", "keterangan": "Foto pengurus Kabinet Simfoni 2026."},
+    {"id": "f2", "judul": "Foto bersama Bendahara Umum dan Wakil Bendahara", "departemen": "bph", "tanggal": "", "gambar": "https://lh3.googleusercontent.com/d/1gTkKFdI6fbAk25wGS0v3HtmkA_HvrYii=w600", "keterangan": "Foto pengurus Kabinet Simfoni 2026."},
+    {"id": "f3", "judul": "Foto bersama Departemen Administrasi", "departemen": "adm", "tanggal": "", "gambar": "foto/bersama-adm.webp", "keterangan": "Foto pengurus Kabinet Simfoni 2026."},
+    {"id": "f4", "judul": "Foto bersama Departemen Jaringan dan Komunikasi", "departemen": "jarkom", "tanggal": "", "gambar": "foto/bersama-jarkom.webp", "keterangan": "Foto pengurus Kabinet Simfoni 2026."},
+    {"id": "f5", "judul": "Foto bersama Departemen Jaringan dan Komunikasi (2)", "departemen": "jarkom", "tanggal": "", "gambar": "https://lh3.googleusercontent.com/d/16Gz5ZAlX2nuaNA4DdhjK98s_IPs1Pn35=w600", "keterangan": "Foto pengurus Kabinet Simfoni 2026."},
+    {"id": "f6", "judul": "Foto bersama Departemen PIKIS", "departemen": "pikis", "tanggal": "", "gambar": "foto/bersama-pikis.webp", "keterangan": "Foto pengurus Kabinet Simfoni 2026."},
+    {"id": "f7", "judul": "Foto bersama Departemen PIKIS (2)", "departemen": "pikis", "tanggal": "", "gambar": "https://lh3.googleusercontent.com/d/1-56LGbxoC5Jc0lT7mmkNPoo9M23ygLuM=w600", "keterangan": "Foto pengurus Kabinet Simfoni 2026."},
+    {"id": "f8", "judul": "Foto bersama Departemen Pendidikan dan Penelitian", "departemen": "p2", "tanggal": "", "gambar": "foto/bersama-p2.webp", "keterangan": "Foto pengurus Kabinet Simfoni 2026."},
+    {"id": "f9", "judul": "Foto bersama Departemen Pendidikan dan Penelitian (2)", "departemen": "p2", "tanggal": "", "gambar": "https://lh3.googleusercontent.com/d/1dhNjK-XwWrbhX5_QFwzYVpsxsFetMsWV=w600", "keterangan": "Foto pengurus Kabinet Simfoni 2026."}
+  ]
+};
+const DEMO_AKUN = [
+  {username:"admin", password:"demo", peran:"super", nama:"Admin HMJK"},
+  {username:"kastrad", password:"demo", peran:"kastrad", nama:"Admin Kastrad"}
+];
+
+/* ---------- UTILITAS ---------- */
+const PAL = {
+  hutan:{bg:"#14532D",fg:"#FFFFFF",on:"#D7F59E",label:"Hijau hutan"},
+  rumput:{bg:"#4CAF50",fg:"#0A2E1B",on:"#4CAF50",label:"Hijau rumput"},
+  limau:{bg:"#D7F59E",fg:"#0A2E1B",on:"#D7F59E",label:"Hijau limau"},
+  kuning:{bg:"#FFC107",fg:"#1E3A8A",on:"#FFC107",label:"Kuning matahari"},
+  biru:{bg:"#1E3A8A",fg:"#FFFFFF",on:"#FFFFFF",label:"Biru royal"},
+  dalam:{bg:"#0A2E1B",fg:"#D7F59E",on:"#FFFFFF",label:"Hijau tua"}
+};
+const pal = k => PAL[k] || PAL.hutan;
+const BULAN = ["Januari","Februari","Maret","April","Mei","Juni","Juli","Agustus","September","Oktober","November","Desember"];
+const BLANK = "data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw==";
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const clone = o => JSON.parse(JSON.stringify(o));
+const pad = n => String(n).padStart(2, "0");
+const ymd = d => d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate());
+const today = () => ymd(new Date());
+const parseD = s => { const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(s || "")); return m ? new Date(+m[1], +m[2] - 1, +m[3]) : null; };
+const fmtD = s => { const d = parseD(s); return d ? d.getDate() + " " + BULAN[d.getMonth()] + " " + d.getFullYear() : ""; };
+function fmtR(a, b) {
+  const x = parseD(a), y = parseD(b);
+  if (!x) return "Belum dijadwalkan";
+  if (!y || ymd(x) === ymd(y) || y < x) return fmtD(a);
+  if (x.getFullYear() === y.getFullYear() && x.getMonth() === y.getMonth()) return x.getDate() + "–" + y.getDate() + " " + BULAN[x.getMonth()] + " " + x.getFullYear();
+  return fmtD(a) + " – " + fmtD(b);
+}
+const num = v => { const n = parseFloat(v); return isNaN(n) ? 999 : n; };
+const byUrut = (a, b) => (num(a.urutan) - num(b.urutan)) || String(a.nama || "").localeCompare(String(b.nama || ""), "id");
+const byDate = (a, b) => String(a.tanggalMulai || "9999").localeCompare(String(b.tanggalMulai || "9999"));
+const safeUrl = u => { u = String(u || "").trim(); return /^https:\/\/[^\s"'<>]+$/i.test(u) || /^data:image\/(png|jpe?g|webp|gif);base64,[A-Za-z0-9+/=]+$/.test(u) || (!u.includes("..") && /^[\w-]+(\/[\w.-]+)*\.(jpe?g|png|webp|gif|svg)$/i.test(u)) ? u : ""; };
+const initials = n => String(n || "?").replace(/^(A\.|Hj?\.|Dr\.)\s*/i, "").split(/\s+/).filter(Boolean).slice(0, 2).map(w => w[0]).join("").toUpperCase();
+const lines = s => String(s || "").split(/\n+/).map(x => x.replace(/^\s*(?:[-•*]|\d+[.)])\s+/, "").trim()).filter(Boolean);
+const handle = s => String(s || "").trim().replace(/^@/, "").replace(/^https?:\/\/(www\.)?(instagram|tiktok)\.com\/@?/i, "").replace(/\/.*$/, "");
+const uid = p => p + "-" + Math.random().toString(36).slice(2, 9);
+const slug = s => String(s || "").toLowerCase().normalize("NFD").replace(/[^a-z0-9]/g, "").slice(0, 20);
+const store = t => ({ get(k) { try { return JSON.parse(t().getItem(k)); } catch (e) { return null; } }, set(k, v) { try { t().setItem(k, JSON.stringify(v)); return true; } catch (e) { return false; } }, del(k) { try { t().removeItem(k); } catch (e) {} } });
+const LS = store(() => window.localStorage), SS = store(() => window.sessionStorage);
+
+/* ---------- STATE & DATA ---------- */
+const S = { data: null, events: [], user: null, empty: false, error: "" };
+const BPH = { id: "bph", singkatan: "INTI", nama: "Pengurus Inti", warna: "dalam" };
+const isIntiDup = d => !!d && d.id !== "bph" && (/^(dph|bph|inti)$/i.test(String(d.id || "").trim()) || /^(dph|bph|inti)$/i.test(String(d.singkatan || "").trim()) || /pengurus\s+(inti|harian)|dewan\s+pengurus\s+harian/i.test(String(d.nama || "")));
+const intiIds = () => ["bph", ...S.data.departemen.filter(isIntiDup).map(d => d.id)];
+const canon = id => intiIds().includes(id) ? "bph" : id;
+const inGrp = (x, id) => canon(x.departemen) === canon(id);
+const pageHref = id => id === "dpo" ? "#pengurus" : canon(id) === "bph" ? "#inti" : "#dep-" + id;
+const DPO = { id: "dpo", singkatan: "DPO", nama: "Dewan Pertimbangan Organisasi", warna: "dalam" };
+const deps = () => S.data.departemen.filter(d => !isIntiDup(d)).sort(byUrut);
+function intiInfo() {
+  const o = Object.assign({}, BPH);
+  S.data.departemen.filter(isIntiDup).forEach(d => ["deskripsi", "tugas", "warna", "instagram", "logo", "fotoBersama"].forEach(k => { if (d[k] && !(k in o && o[k] && k !== "warna")) o[k] = d[k]; }));
+  if (S.data.pengaturan.logoInti) o.logo = S.data.pengaturan.logoInti;
+  return o;
+}
+const dep = id => canon(id) === "bph" ? intiInfo() : id === "dpo" ? DPO : S.data.departemen.find(d => d.id === id);
+const isGroup = id => id === "bph" || id === "dpo";
+const depName = id => (dep(id) || {}).nama || "Lainnya";
+const isKepala = p => /kepala|ketua/i.test(p.jabatan || "");
+const members = id => S.data.pengurus.filter(p => inGrp(p, id)).sort((a, b) => (isKepala(b) - isKepala(a)) || byUrut(a, b));
+const kepala = id => members(id).find(isKepala);
+
+function normalize(d) {
+  d = d || {};
+  const arr = k => Array.isArray(d[k]) ? d[k].map(r => Object.assign({}, r)) : [];
+  return { pengaturan: Object.assign({}, d.pengaturan || {}), departemen: arr("departemen"), pengurus: arr("pengurus"), proker: arr("proker"), dokumentasi: arr("dokumentasi") };
+}
+function evFromProker() {
+  return S.data.proker.filter(p => p.tanggalMulai).map(p => ({ judul: p.nama, mulai: p.tanggalMulai, selesai: p.tanggalSelesai || p.tanggalMulai, lokasi: p.tempat, dep: canon(p.departemen), jam: "" }));
+}
+function normEvents(list) {
+  return (list || []).map(e => {
+    let judul = String(e.judul || ""), depId = "";
+    const m = /^\[([^\]]+)\]\s*(.*)$/.exec(judul);
+    if (m) {
+      const t = m[1].trim().toLowerCase();
+      const d = S.data.departemen.find(x => String(x.singkatan || "").toLowerCase() === t || x.id === t);
+      depId = d ? canon(d.id) : (t === "hmjk" || t === "bph" || t === "inti" || t === "dph" ? "bph" : "");
+      judul = m[2] || judul;
+    }
+    let selesai = e.selesai || e.mulai;
+    if (e.seharian) { const d = parseD(selesai); if (d) { d.setDate(d.getDate() - 1); selesai = ymd(d); } }
+    return { judul, mulai: e.mulai, selesai, lokasi: e.lokasi || "", dep: depId, jam: e.seharian ? "" : String(e.mulai || "").slice(11, 16) };
+  });
+}
+function setEvents(raw) {
+  agM = "";
+  const id = String(S.data.pengaturan.kalenderId || "").trim();
+  S.events = (!DEMO && id) ? normEvents(raw) : evFromProker();
+}
+const recent = (n, depId) => {
+  const t = today();
+  return S.events.filter(e => String(e.selesai || e.mulai).slice(0, 10) < t && (!depId || e.dep === depId))
+    .sort((a, b) => String(b.mulai).localeCompare(String(a.mulai))).slice(0, n);
+};
+function agendaBlock(n, depId, title) {
+  const up = upcoming(n, depId);
+  if (up.length) return { title: title || "Agenda terdekat", html: agendaList(up, "") };
+  const past = recent(n, depId);
+  return { title: "Kegiatan terbaru", html: (past.length ? `<p class="small muted" style="margin:0 0 12px">Belum ada agenda mendatang yang terjadwal.</p>` : "") + agendaList(past, "Belum ada agenda.") };
+}
+const upcoming = (n, depId) => {
+  const t = today();
+  return S.events.filter(e => String(e.selesai || e.mulai).slice(0, 10) >= t && (!depId || e.dep === depId))
+    .sort((a, b) => String(a.mulai).localeCompare(String(b.mulai))).slice(0, n);
+};
+
+async function load() {
+  if (DEMO) {
+    S.data = normalize(LS.get("hmjk-demo") || SEED);
+    setEvents();
+    return;
+  }
+  try {
+    const ctl = new AbortController(); const t = setTimeout(() => ctl.abort(), 25000);
+    const r = await fetch(CONFIG.API_URL + (CONFIG.API_URL.includes("?") ? "&" : "?") + "action=all", { signal: ctl.signal }).then(readJson);
+    clearTimeout(t);
+    if (!r.ok) throw new Error(r.error || "Gagal memuat data.");
+    applyServer(r);
+  } catch (e) {
+    S.error = "Data terbaru belum bisa dimuat dari Google. Sementara menampilkan data bawaan. Coba muat ulang halaman.";
+    S.data = normalize(SEED); setEvents();
+  }
+}
+function applyServer(r) {
+  S.empty = !!r.empty;
+  S.data = S.empty ? normalize(SEED) : normalize(r.data);
+  if (S.empty && r.data && r.data.pengaturan) S.data.pengaturan = Object.assign(S.data.pengaturan, r.data.pengaturan);
+  setEvents(r.events);
+}
+async function readJson(r) {
+  const txt = await r.text();
+  try { return JSON.parse(txt); }
+  catch (e) { throw new Error("Server tidak memberi jawaban yang valid. Periksa API_URL (harus URL Web App Google Apps Script yang berakhiran /exec) dan pastikan deployment diatur \"Anyone\"."); }
+}
+async function post(body) {
+  const ctl = new AbortController(); const t = setTimeout(() => ctl.abort(), 90000);
+  try {
+    const r = await fetch(CONFIG.API_URL, { method: "POST", body: JSON.stringify(body), signal: ctl.signal });
+    const j = await readJson(r);
+    if (!j.ok) { const e = new Error(j.error || "Permintaan gagal."); e.auth = j.auth === false; throw e; }
+    return j;
+  } finally { clearTimeout(t); }
+}
+
+/* ---------- POTONGAN TAMPILAN ---------- */
+function tagHtml(id) {
+  const d = dep(id); if (!d) return "";
+  const p = pal(d.warna);
+  return `<a class="tag" href="${esc(pageHref(id))}" style="background:${p.bg};color:${p.fg}">${esc(d.singkatan || d.nama)}</a>`;
+}
+function dateBox(s) {
+  const d = parseD(s);
+  return d ? `<time class="date" datetime="${ymd(d)}"><b>${d.getDate()}</b><span>${BULAN[d.getMonth()].slice(0, 3)} ${String(d.getFullYear()).slice(2)}</span></time>` : `<span class="date"><b>–</b><span>Belum</span></span>`;
+}
+function agendaList(items, empty) {
+  if (!items.length) return `<p class="empty">${esc(empty)}</p>`;
+  return `<ol class="agenda">${items.map((e, i) => `<li style="--i:${i}">${dateBox(e.mulai)}<div><strong>${esc(e.judul)}</strong><div class="meta">${e.dep ? tagHtml(e.dep) : ""}<span>${esc(fmtR(e.mulai, e.selesai))}${e.jam ? " · " + esc(e.jam) + " WITA" : ""}</span>${e.lokasi ? `<span>${esc(e.lokasi)}</span>` : ""}</div></div></li>`).join("")}</ol>`;
+}
+function personCard(p, lead, pm, i, anim) {
+  const f = safeUrl(p.foto), sub = esc(p.jabatan || "") + (p.angkatan ? " · Angkatan " + esc(p.angkatan) : "");
+  const st = i == null ? "" : ` style="--i:${i % 10}"`, an = i == null ? "" : " " + (anim || "rv");
+  if (pm) return `<figure class="pc${lead ? " lead" : ""}${an}"${st}><span class="pimg${f && p.fotoZoom ? " z" : ""}">${f ? `<img src="${esc(f)}" alt="Foto ${esc(p.nama)}" loading="lazy" referrerpolicy="no-referrer">` : esc(initials(p.nama))}</span><figcaption><b>${esc(p.nama)}</b><span>${sub}</span></figcaption></figure>`;
+  return `<div class="person${lead ? " lead" : ""}"><span class="av">${f ? `<img src="${esc(f)}" alt="" loading="lazy" referrerpolicy="no-referrer">` : esc(initials(p.nama))}</span><div><b>${esc(p.nama)}</b><span>${sub}</span></div></div>`;
+}
+const team = (m, lead, anim, cls) => `<div class="team${cls ? " " + cls : ""}">${m.map((p, i) => personCard(p, lead(p), true, i, anim)).join("")}</div>`;
+const logoImg = (d, cls) => { const u = safeUrl(d && d.logo); return u ? `<img class="${cls}" src="${esc(u)}" alt="Logo ${esc(d.singkatan || d.nama)}" loading="lazy" referrerpolicy="no-referrer">` : ""; };
+function depGrid(D) {
+  if (!D.length) return `<p class="empty">Belum ada departemen.</p>`;
+  return `<div class="grid">${D.map((d, i) => { const p = pal(d.warna), k = kepala(d.id); return `<a class="dcard rv" style="--i:${i % 6}" href="#dep-${esc(d.id)}">${safeUrl(d.logo) ? `<span class="dlogo">${logoImg(d, "")}</span>` : `<span class="disc" style="background:${p.bg};color:${p.fg}">${esc(d.singkatan || "")}</span>`}<div><h3>${esc(d.nama)}</h3><p>${esc(d.deskripsi || "")}</p>${k ? `<small>Ketua: <b>${esc(k.nama)}</b></small>` : ""}</div></a>`; }).join("")}</div>`;
+}
+function gcalLink(p) {
+  const a = parseD(p.tanggalMulai); if (!a) return "";
+  let b = parseD(p.tanggalSelesai) || a; if (b < a) b = a;
+  const e = new Date(b); e.setDate(e.getDate() + 1);
+  const f = d => ymd(d).replace(/-/g, ""); const d = dep(p.departemen);
+  return "https://calendar.google.com/calendar/render?action=TEMPLATE&text=" + encodeURIComponent("[" + ((d && d.singkatan) || "HMJK") + "] " + p.nama) + "&dates=" + f(a) + "/" + f(e) + "&details=" + encodeURIComponent(p.deskripsi || "") + "&location=" + encodeURIComponent(p.tempat || "");
+}
+const stKey = s => ["Rencana", "Berjalan", "Terlaksana"].includes(s) ? s : "Rencana";
+function pkItem(p, showDep = true) {
+  const g = gcalLink(p);
+  return `<article class="pk rv">${dateBox(p.tanggalMulai)}<div><h3>${esc(p.nama)}</h3><div class="meta">${showDep ? tagHtml(p.departemen) : ""}<span class="st st-${stKey(p.status)}">${stKey(p.status)}</span><span>${esc(fmtR(p.tanggalMulai, p.tanggalSelesai))}</span>${p.tempat ? `<span>${esc(p.tempat)}</span>` : ""}</div>${p.deskripsi ? `<p>${esc(p.deskripsi)}</p>` : ""}${p.pj ? `<p class="small muted" style="margin-top:0">PJ: ${esc(p.pj)}</p>` : ""}${g && stKey(p.status) !== "Terlaksana" ? `<a class="gl" href="${esc(g)}" target="_blank" rel="noopener">+ Simpan ke Google Calendar</a>` : ""}</div></article>`;
+}
+function gallery(list) {
+  if (!list.length) return `<p class="empty">Belum ada dokumentasi.</p>`;
+  return `<div class="gal">${list.map((x, i) => { const u = safeUrl(x.gambar); const d = dep(x.departemen); return `<button class="tile rv" style="--i:${i % 6}" data-lb="${esc(x.id)}" aria-label="Buka ${esc(x.judul)}">${u ? `<img src="${esc(u)}" alt="" loading="lazy" referrerpolicy="no-referrer">` : `<span class="ph">Foto belum diunggah</span>`}<span class="cap">${esc(x.judul)}<small>${esc([fmtD(x.tanggal), d && d.singkatan].filter(Boolean).join(" · "))}</small></span></button>`; }).join("")}</div>`;
+}
+const ptitle = (t, sub, eb) => `<section class="ptitle"><div class="wrap">${eb ? `<p class="eyebrow ld">${esc(eb)}</p>` : ""}<h1 class="ld" style="--d:.08s">${esc(t)}</h1>${sub ? `<p class="ld" style="--d:.18s">${esc(sub)}</p>` : ""}</div></section>`;
+const dTile = (d, i) => { const p = pal(d.warna); return `<a class="dtile rv" style="--i:${i % 5}" href="#dep-${esc(d.id)}">${safeUrl(d.logo) ? logoImg(d, "") : `<span class="disc" style="background:${p.bg};color:${p.fg}">${esc(d.singkatan || "")}</span>`}<b>${esc(d.singkatan || "")}</b><span>${esc(d.nama)}</span></a>`; };
+const lst = arr => arr.length ? `<ul class="lst">${arr.map(x => `<li>${esc(x)}</li>`).join("")}</ul>` : `<p class="empty">Belum diisi.</p>`;
+const chipRow = (f, cur, opts, label) => `<div class="chips" role="group" aria-label="${esc(label)}">${opts.map(([v, l]) => `<button class="chip" data-f="${f}" data-v="${esc(v)}" aria-pressed="${cur === v}">${esc(l)}</button>`).join("")}</div>`;
+const kabSub = () => [S.data.pengaturan.kabinet, S.data.pengaturan.periode && "Periode " + S.data.pengaturan.periode].filter(Boolean).join(" · ");
+
+/* ---------- AGENDA KESELURUHAN (beranda) ---------- */
+let agM = "";
+const evOk = () => S.events.filter(e => parseD(e.mulai));
+const mKey = e => String(e.mulai).slice(0, 7);
+function agPick() {
+  const ev = evOk();
+  if (/^\d{4}-\d{2}$/.test(agM)) return ev;
+  const t = today(), cm = t.slice(0, 7), has = new Set(ev.map(mKey));
+  const up = ev.filter(e => String(e.selesai || e.mulai).slice(0, 10) >= t).sort((a, b) => String(a.mulai).localeCompare(String(b.mulai)));
+  agM = has.has(cm) ? cm : up.length ? mKey(up[0]) : ([...has].sort().pop() || cm);
+  return ev;
+}
+function agMonth(ev) {
+  const list = ev.filter(e => mKey(e) === agM).sort((a, b) => String(a.mulai).localeCompare(String(b.mulai)));
+  return `<div class="agm"><h3>${BULAN[+agM.slice(5) - 1]} ${agM.slice(0, 4)}</h3><span class="muted small">${list.length} kegiatan</span></div>${list.length ? agendaList(list, "") : `<p class="empty">Tidak ada kegiatan terjadwal di bulan ini.</p>`}`;
+}
+function agendaYear() {
+  const ev = agPick(), Y = agM.slice(0, 4), cm = today().slice(0, 7);
+  const cnt = Array(12).fill(0); ev.forEach(e => { const k = mKey(e); if (k.slice(0, 4) === Y) cnt[+k.slice(5) - 1]++; });
+  const max = Math.max(1, ...cnt), tot = cnt.reduce((a, b) => a + b, 0);
+  const years = [...new Set(ev.map(e => mKey(e).slice(0, 4)).concat(Y))].sort(), yi = years.indexOf(Y);
+  const doneY = S.data.proker.filter(p => String(p.tanggalMulai || "").startsWith(Y) && stKey(p.status) === "Terlaksana").length;
+  const up = upcoming(3);
+  return `<div class="head rv"><div><p class="eyebrow">Agenda keseluruhan</p><h2>Kalender kegiatan ${esc(Y)}</h2></div>
+  <div class="yr">${years.length > 1 ? `<button class="iconbtn" type="button" data-agy="${esc(years[yi - 1] || "")}" aria-label="Tahun sebelumnya"${yi > 0 ? "" : " disabled"}>‹</button><button class="iconbtn" type="button" data-agy="${esc(years[yi + 1] || "")}" aria-label="Tahun berikutnya"${yi < years.length - 1 ? "" : " disabled"}>›</button>` : ""}<a class="gl" href="#agenda">Kalender Google →</a></div></div>
+  <div class="mrail rv" role="group" aria-label="Pilih bulan">${BULAN.map((b, i) => { const k = Y + "-" + pad(i + 1); return `<button class="mbtn${k === cm ? " now" : ""}" type="button" data-agm="${k}" aria-pressed="${k === agM}" aria-label="${b} ${Y}: ${cnt[i]} kegiatan" style="--h:${(cnt[i] / max).toFixed(3)};--i:${i}"><i>${cnt[i] || ""}</i><span class="mbar"></span><span>${b.slice(0, 3)}</span></button>`; }).join("")}</div>
+  <div class="agx"><div id="agList">${agMonth(ev)}</div>
+  <aside class="agside rv" style="--i:2"><p class="eyebrow">Ringkasan ${esc(Y)}</p><div class="agsum"><div><b>${tot}</b><span>kegiatan terjadwal</span></div><div><b>${doneY}</b><span>proker terlaksana</span></div></div>
+  <h3>Akan datang</h3>${up.length ? agendaList(up, "") : `<p class="small muted" style="margin:0">Belum ada agenda mendatang yang terjadwal. Tanggal baru yang diisi admin pada program kerja langsung muncul di sini dan di Google Calendar.</p>`}
+  <div class="cta" style="margin-top:20px"><a class="btn" href="#agenda">Buka kalender</a><a class="btn line" href="#proker">Program kerja</a></div></aside></div>`;
+}
+
+/* ---------- HALAMAN ---------- */
+function vHome() {
+  const P = S.data.pengaturan, D = deps(), misi = lines(P.misi), inti = members("bph");
+  const done = S.data.proker.filter(p => stKey(p.status) === "Terlaksana").length;
+  const stat = (n, l, i) => `<div class="stat rv" style="--i:${i}"><b data-count="${n}">${n}</b><span>${l}</span></div>`;
+  const hl = safeUrl(P.logo), li = safeUrl(P.logoInti), words = String(P.jargon || "").split(/\s+/).filter(Boolean);
+  return `<section class="hero"><div class="wrap">
+  <div class="hgrid"><div>
+    <p class="eyebrow ld">${esc(kabSub())}</p>
+    <h1 class="ld" style="--d:.1s">${esc(P.namaOrganisasi || "Himpunan Mahasiswa Jurusan Kedokteran")}</h1>
+    <p class="lead ld" style="--d:.2s">${esc(P.kampus || "")}</p>
+    ${words.length ? `<p class="jg">${words.map((w, i) => `<span class="w" style="--i:${i}">${esc(w)}</span>`).join(" ")}</p>` : ""}
+    <div class="cta ld" style="--d:${(.55 + words.length * .14).toFixed(2)}s"><a class="btn sun" href="#visi-misi">Visi &amp; misi</a><a class="btn ghost" href="#departemen">Jelajahi departemen</a></div>
+  </div>${hl ? `<div class="hart ld" style="--d:.3s"><span class="ring"></span><span class="ring r2"></span><img src="${esc(hl)}" alt="Logo ${esc(P.kabinet || "kabinet")}" referrerpolicy="no-referrer"></div>` : ""}</div>
+  <div class="stave-box"><svg id="stave" role="group" aria-label="Paranada EKG: tiap not adalah satu departemen"></svg></div>
+  <nav class="hero-chips" aria-label="Pintasan departemen">${D.map(d => `<a href="#dep-${esc(d.id)}">${esc(d.singkatan || d.nama)}</a>`).join("")}</nav>
+</div></section>
+<section class="stats"><div class="wrap">${stat(D.length, "departemen", 0)}${stat(S.data.pengurus.filter(p => p.departemen !== "dpo").length, "pengurus", 1)}${stat(S.data.proker.length, "program kerja", 2)}${stat(done, "terlaksana", 3)}</div></section>
+<section class="band" id="visimisi"><div class="wrap vm">
+  <div class="rv"><p class="eyebrow">Visi</p><blockquote class="visi">${esc(P.visi || "Belum diisi.")}</blockquote>
+  ${P.maknaKabinet ? `<div class="makna"><h3>Makna ${esc(P.kabinet || "kabinet")}</h3><p>${esc(P.maknaKabinet)}</p></div>` : ""}</div>
+  <div><p class="eyebrow rv">Misi</p>${misi.length ? `<ol class="misi2">${misi.map((m, i) => `<li class="rv" style="--i:${i}"><span class="no">${pad(i + 1)}</span><p>${esc(m)}</p></li>`).join("")}</ol>` : `<p class="empty">Belum diisi.</p>`}
+  ${P.catatanVisiMisi ? `<p class="small muted" style="margin-top:20px"><em>${esc(P.catatanVisiMisi)}</em></p>` : ""}</div>
+</div></section>
+<section class="band soft" id="inti-beranda"><div class="wrap">
+  <div class="head rv"><div class="lh">${li ? `<img class="glogo" src="${esc(li)}" alt="Logo Pengurus Inti" loading="lazy" referrerpolicy="no-referrer">` : ""}<div><p class="eyebrow">${esc(P.kabinet || "Kabinet")}</p><h2>Pengurus Inti</h2></div></div><a class="gl" href="#inti">Halaman Inti →</a></div>
+  ${inti.length ? team(inti, isKepala, "rv", "five") : `<p class="empty">Nama pengurus inti belum diisi.</p>`}
+</div></section>
+<section class="band" id="agenda-beranda"><div class="wrap" id="agWrap">${agendaYear()}</div></section>
+<section class="band soft"><div class="wrap"><div class="head rv"><div><p class="eyebrow">Departemen</p><h2>${D.length} departemen, satu harmoni</h2></div><a class="gl" href="#departemen">Semua departemen →</a></div>
+  ${D.length ? `<div class="dstrip">${D.map(dTile).join("")}</div>` : `<p class="empty">Belum ada departemen.</p>`}</div></section>`;
+}
+let fPeng = "semua", fDep = "semua", fSt = "semua", fDok = "semua";
+function vPengurus() {
+  const groups = [dep("bph"), ...deps(), ...(members("dpo").length ? [DPO] : [])];
+  const show = groups.filter(g => fPeng === "semua" || g.id === fPeng);
+  return `${ptitle("Pengurus", `Pengurus Inti, ${deps().length} departemen, dan Dewan Pertimbangan Organisasi.`, kabSub())}
+<section class="band"><div class="wrap">
+${chipRow("peng", fPeng, [["semua", "Semua"], ...groups.map(g => [g.id, g.singkatan || g.nama])], "Saring pengurus")}
+${show.map(g => { const m = members(g.id); return `<div class="pgroup"><div class="head rv"><div class="lh">${logoImg(g, "glogo")}<div><p class="eyebrow">${esc(g.singkatan || "")} · ${m.length} orang</p><h2>${esc(g.nama)}</h2></div></div>${g.id !== "dpo" ? `<a class="gl" href="${esc(pageHref(g.id))}">${g.id === "bph" ? "Halaman Inti" : "Halaman departemen"} →</a>` : ""}</div>${m.length ? team(m, isKepala) : `<p class="empty">Nama pengurus belum diisi.</p>`}</div>`; }).join("")}
+</div></section>`;
+}
+function vDeps() {
+  const D = deps();
+  return `${ptitle("Departemen", `${D.length} departemen — pilih salah satu untuk membuka halamannya.`, kabSub())}<section class="band"><div class="wrap">${depGrid(D)}</div></section>`;
+}
+function vDep(id) {
+  id = canon(id);
+  const isInti = id === "bph", d = dep(id);
+  if (!d || id === "dpo") return `${ptitle("Departemen tidak ditemukan", "Mungkin kodenya berubah.")}<section class="band"><div class="wrap"><a class="btn" href="#departemen">Lihat semua departemen</a></div></section>`;
+  const p = pal(d.warna), D = [dep("bph"), ...deps()], i = D.findIndex(x => x.id === id);
+  const prev = D[(i - 1 + D.length) % D.length], next = D[(i + 1) % D.length];
+  const m = members(id), k = m.find(isKepala);
+  const pk = S.data.proker.filter(x => inGrp(x, id)).sort(byDate), done = pk.filter(x => stKey(x.status) === "Terlaksana").length;
+  const docs = S.data.dokumentasi.filter(x => inGrp(x, id)).sort((a, b) => String(b.tanggal).localeCompare(String(a.tanggal)));
+  const ig = handle(d.instagram), lg = safeUrl(d.logo), fb = safeUrl(d.fotoBersama);
+  const pnl = (x, lbl) => `<a href="${esc(pageHref(x.id))}"><small>${lbl}</small><span>${logoImg(x, "")}${esc(x.nama)}</span></a>`;
+  return `<section class="dhead" style="--dc:${p.on};--dg:${p.bg}${lg ? `;--wm:url('${esc(lg)}')` : ""}"><div class="wrap">
+  ${isInti ? `<a class="crumb" href="#pengurus">← Semua pengurus</a>` : `<a class="crumb" href="#departemen">← Semua departemen</a>`}
+  <div class="dh2"><div>
+    ${lg ? `<span class="dl">${logoImg(d, "")}</span>` : `<span class="dl dlt" style="background:${p.bg};color:${p.fg}">${esc(d.singkatan || "")}</span>`}
+    <p class="eyebrow ld" style="--d:.15s">${isInti ? esc(S.data.pengaturan.kabinet || "Kabinet") : "Departemen"} · ${esc(d.singkatan || "")}</p>
+    <h1 class="ld" style="--d:.22s">${esc(d.nama)}</h1>
+    <p class="desc ld" style="--d:.3s">${esc(d.deskripsi || "")}</p>
+    <div class="dmeta ld" style="--d:.4s"><span><b>${m.length}</b> pengurus</span><span><b>${pk.length}</b> program kerja</span><span><b>${done}</b> terlaksana</span>${ig ? `<a href="https://instagram.com/${esc(ig)}" target="_blank" rel="noopener">@${esc(ig)}</a>` : ""}</div>
+  </div>
+  <div class="archf"><figure class="arch${fb ? "" : " nofb"}">${fb ? `<img src="${esc(fb)}" alt="Foto bersama ${isInti ? "" : "Departemen "}${esc(d.nama)}" referrerpolicy="no-referrer">` : lg ? `<img src="${esc(lg)}" alt="">` : ""}<figcaption>${fb ? `Foto bersama ${isInti ? "" : "Departemen "}${esc(d.singkatan || d.nama)}` : "Foto bersama segera hadir"}</figcaption></figure></div></div>
+  <div class="dteam"><div class="head"><div><p class="eyebrow">${isInti ? "Pengurus inti" : "Pengurus departemen"}</p><h2>Tim ${esc(d.singkatan || d.nama)}</h2></div>${k ? `<p>${isInti ? "Ketua umum" : "Ketua departemen"}: <b>${esc(k.nama)}</b></p>` : ""}</div>
+  ${m.length ? team(m, x => x === k, "rise") : `<p class="empty" style="color:#BFD9B4">Nama ${isInti ? "pengurus inti" : "pengurus departemen"} belum diisi.</p>`}</div>
+</div></section>
+<section class="band"><div class="wrap two">
+  <div class="rv"><p class="eyebrow">Fokus kerja</p><h2>Tugas &amp; fokus</h2>${lst(lines(d.tugas))}</div>
+  <div class="rv" style="--i:1">${(b => `<p class="eyebrow">Agenda</p><h2>${b.title === "Agenda terdekat" ? "Agenda mendatang" : b.title}</h2>${b.html}`)(agendaBlock(5, id))}</div>
+</div></section>
+<section class="band soft"><div class="wrap"><div class="head rv"><div><p class="eyebrow">Program kerja</p><h2>Rancangan &amp; realisasi</h2></div><a class="gl" href="#proker">Semua program kerja →</a></div>${pk.length ? pk.map(x => pkItem(x, false)).join("") : `<p class="empty">Belum ada program kerja.</p>`}</div></section>
+<section class="band"><div class="wrap"><div class="head rv"><div><p class="eyebrow">Dokumentasi</p><h2>Jejak kegiatan</h2></div><a class="gl" href="#dokumentasi">Semua dokumentasi →</a></div>${gallery(docs)}</div></section>
+<nav class="wrap pn" aria-label="Halaman lain">${pnl(prev, "← Sebelumnya")}${pnl(next, "Berikutnya →")}</nav>`;
+}
+function vProker() {
+  const all = S.data.proker.filter(p => (fDep === "semua" || inGrp(p, fDep)) && (fSt === "semua" || stKey(p.status) === fSt)).sort(byDate);
+  const groups = {};
+  all.forEach(p => { const d = parseD(p.tanggalMulai); const k = d ? d.getFullYear() + "-" + pad(d.getMonth() + 1) : "zzzz"; (groups[k] = groups[k] || []).push(p); });
+  const opts = [["semua", "Semua departemen"], ["bph", "Inti"], ...deps().map(d => [d.id, d.nama])];
+  return `${ptitle("Program Kerja", "Rancangan dan realisasi kegiatan setiap departemen. Tanggal yang diisi admin otomatis tercatat di Google Calendar himpunan.", "Rancangan & realisasi")}
+<section class="band"><div class="wrap">
+  <div class="filters"><label class="f"><span>Departemen</span><select data-f="pdep">${opts.map(([v, l]) => `<option value="${esc(v)}"${fDep === v ? " selected" : ""}>${esc(l)}</option>`).join("")}</select></label>
+  ${chipRow("pst", fSt, [["semua", "Semua status"], ["Rencana", "Rencana"], ["Berjalan", "Berjalan"], ["Terlaksana", "Terlaksana"]], "Saring status")}</div>
+  <p class="muted small">${all.length} program kerja</p>
+  ${all.length ? Object.keys(groups).sort().map(k => `<h3 class="month">${k === "zzzz" ? "Belum dijadwalkan" : BULAN[+k.slice(5) - 1] + " " + k.slice(0, 4)}</h3>${groups[k].map(p => pkItem(p)).join("")}`).join("") : `<p class="empty">Tidak ada program kerja yang cocok dengan saringan.</p>`}
+</div></section>`;
+}
+function vDok() {
+  const list = S.data.dokumentasi.filter(x => fDok === "semua" || inGrp(x, fDok)).sort((a, b) => String(b.tanggal).localeCompare(String(a.tanggal)));
+  return `${ptitle("Dokumentasi", "Arsip foto kegiatan HMJK. Ketuk foto untuk memperbesar.", "Arsip kegiatan")}
+<section class="band"><div class="wrap">${chipRow("dok", fDok, [["semua", "Semua"], ["bph", "Inti"], ...deps().map(d => [d.id, d.singkatan || d.nama])], "Saring dokumentasi")}${gallery(list)}</div></section>`;
+}
+const b64 = s => { try { return btoa(unescape(encodeURIComponent(s))).replace(/=+$/, ""); } catch (e) { return ""; } };
+function vAgenda() {
+  const id = String(S.data.pengaturan.kalenderId || "").trim(), live = !DEMO && id;
+  const src = "https://calendar.google.com/calendar/embed?" + new URLSearchParams({ src: id, ctz: CONFIG.ZONA_WAKTU, hl: "id", mode: "MONTH", showTitle: "0", showPrint: "0", showCalendars: "0", showTz: "0", wkst: "2" });
+  return `${ptitle("Agenda", "Kalender kegiatan HMJK yang terhubung langsung dengan Google Calendar himpunan.", "Google Calendar")}
+<section class="band"><div class="wrap agenda-grid">
+  <div>${live ? `<iframe class="cal" title="Google Calendar HMJK" src="${esc(src)}" loading="lazy"></iframe>`
+    : `<div class="notice"><h3>Kalender Google tampil di sini</h3><p>${DEMO ? "Website sedang berjalan dalam mode demo. Setelah backend Google Apps Script terpasang dan ID kalender diisi di Mode Admin → Umum, kalender bulanan Google muncul di bagian ini dan setiap proker bertanggal otomatis tercatat di dalamnya." : "Admin utama belum mengisi ID Google Calendar di Mode Admin → Umum."}</p><p class="small muted" style="margin:0">Sementara itu, daftar di samping disusun dari tanggal program kerja.</p></div>`}</div>
+  <aside>${(b => `<h2>${b.title === "Agenda terdekat" ? "Akan datang" : b.title}</h2>${b.html}`)(agendaBlock(8))}
+  ${id ? `<p style="margin-top:16px"><a class="btn line" href="https://calendar.google.com/calendar/u/0?cid=${esc(b64(id))}" target="_blank" rel="noopener">Ikuti kalender di Google</a></p>` : ""}</aside>
+</div></section>`;
+}
+
+/* ---------- MODE ADMIN ---------- */
+const TABS = [["umum", "Umum", "pengaturan"], ["departemen", "Departemen", "departemen"], ["pengurus", "Pengurus", "pengurus"], ["proker", "Program kerja", "proker"], ["dokumentasi", "Dokumentasi", "dokumentasi"]];
+const tkey = t => (TABS.find(x => x[0] === t) || [])[2];
+const tlabel = t => (TABS.find(x => x[0] === t) || [])[1];
+const A = { tab: null, draft: {}, dirty: {}, msg: "", err: false, busy: false, open: null };
+const isSuper = () => !!S.user && S.user.peran === "super";
+const allowedTabs = () => TABS.filter(t => isSuper() || t[0] !== "umum");
+const WARNA = Object.keys(PAL).map(k => [k, PAL[k].label]);
+const FIELDS = {
+  umum: [
+    {k:"namaOrganisasi", l:"Nama organisasi"}, {k:"singkatan", l:"Singkatan"}, {k:"kampus", l:"Fakultas & kampus"},
+    {k:"kabinet", l:"Nama kabinet"}, {k:"periode", l:"Periode"}, {k:"jargon", l:"Jargon"},
+    {k:"visi", l:"Visi", t:"area"}, {k:"misi", l:"Misi — satu poin per baris", t:"area"}, {k:"maknaKabinet", l:"Makna nama kabinet", t:"area"},
+    {k:"catatanVisiMisi", l:"Catatan kecil di bawah visi & misi", h:"Kosongkan bila teks sudah resmi.", full:1},
+    {k:"alamat", l:"Alamat sekretariat", full:1}, {k:"email", l:"Email"}, {k:"instagram", l:"Instagram (tanpa @)"}, {k:"tiktok", l:"TikTok (tanpa @)"},
+    {k:"kalenderId", l:"ID Google Calendar", h:"Contoh: abc123@group.calendar.google.com — lihat Panduan langkah 7."},
+    {k:"logo", l:"Logo kabinet / himpunan", t:"img"}, {k:"logoInti", l:"Logo Pengurus Inti", t:"img"}
+  ],
+  departemen: [
+    {k:"nama", l:"Nama departemen", req:1}, {k:"singkatan", l:"Singkatan", req:1, h:"Dipakai sebagai tanda [SINGKATAN] di Google Calendar."},
+    {k:"id", l:"Kode halaman", lock:1, h:"Huruf kecil tanpa spasi. Tidak bisa diubah setelah disimpan."}, {k:"warna", l:"Warna", t:"sel", o:WARNA},
+    {k:"deskripsi", l:"Deskripsi singkat", t:"area"}, {k:"tugas", l:"Tugas & fokus — satu per baris", t:"area"},
+    {k:"instagram", l:"Instagram departemen (opsional)"}, {k:"urutan", l:"Urutan tampil", t:"num"}, {k:"logo", l:"Logo departemen", t:"img"},
+    {k:"fotoBersama", l:"Foto bersama departemen", t:"img", h:"Tampil besar di kepala halaman departemen. Foto tegak (potret) paling pas."}
+  ],
+  pengurus: [
+    {k:"nama", l:"Nama lengkap", req:1}, {k:"jabatan", l:"Jabatan", req:1, h:"Mis. Ketua Departemen atau Anggota."},
+    {k:"departemen", l:"Departemen", t:"dep"}, {k:"angkatan", l:"Angkatan"}, {k:"urutan", l:"Urutan tampil", t:"num"},
+    {k:"fotoZoom", l:"Jenis foto", t:"sel", o:[["", "Pas foto / potret (tampil utuh)"], ["zoom", "Foto seluruh badan (diperbesar ke wajah)"]]}, {k:"foto", l:"Foto", t:"img"}
+  ],
+  proker: [
+    {k:"nama", l:"Nama program kerja", req:1}, {k:"departemen", l:"Departemen", t:"dep"},
+    {k:"tanggalMulai", l:"Tanggal mulai", t:"date"}, {k:"tanggalSelesai", l:"Tanggal selesai (kosongkan jika satu hari)", t:"date"},
+    {k:"status", l:"Status", t:"sel", o:[["Rencana","Rencana"],["Berjalan","Berjalan"],["Terlaksana","Terlaksana"]]}, {k:"tempat", l:"Tempat"}, {k:"pj", l:"Penanggung jawab (PJ)", full:1},
+    {k:"deskripsi", l:"Deskripsi", t:"area"}
+  ],
+  dokumentasi: [
+    {k:"judul", l:"Judul kegiatan", req:1}, {k:"departemen", l:"Departemen", t:"dep"}, {k:"tanggal", l:"Tanggal", t:"date"},
+    {k:"gambar", l:"Foto", t:"img"}, {k:"keterangan", l:"Keterangan", t:"area"}
+  ]
+};
+const HINTS = {
+  departemen: "Ubah nama, deskripsi, tugas, dan warna departemen. Setiap departemen otomatis punya halaman sendiri.",
+  pengurus: "Jabatan yang memuat kata “Ketua” tampil paling atas sebagai pimpinan departemen.",
+  proker: "Proker yang bertanggal otomatis ditambahkan atau diperbarui di Google Calendar himpunan saat disimpan.",
+  dokumentasi: "Unggah foto (otomatis diperkecil) atau tempel tautan gambar yang diawali https://."
+};
+function ensureDraft(tab) {
+  if (A.draft[tab]) return;
+  const key = tkey(tab);
+  A.draft[tab] = clone(tab === "umum" ? S.data.pengaturan : S.data[key]);
+}
+function defaults(tab) {
+  const base = { id: uid(tab.slice(0, 3)) };
+  const d0 = isSuper() ? (tab === "pengurus" || tab === "proker" || tab === "dokumentasi" ? "bph" : "") : S.user.peran;
+  if (tab === "departemen") return { id: "", singkatan: "", nama: "", warna: "hutan", deskripsi: "", tugas: "", instagram: "", logo: "", fotoBersama: "", urutan: String(S.data.departemen.length + 1) };
+  if (tab === "pengurus") return Object.assign(base, { nama: "", jabatan: "Anggota", departemen: d0, angkatan: "", foto: "", fotoZoom: "", urutan: "5" });
+  if (tab === "proker") return Object.assign(base, { nama: "", departemen: d0, tanggalMulai: "", tanggalSelesai: "", status: "Rencana", tempat: "", pj: "", deskripsi: "", eventId: "" });
+  return Object.assign(base, { judul: "", departemen: d0, tanggal: today(), gambar: "", keterangan: "" });
+}
+function vLogin() {
+  return `<section class="band"><div class="wrap narrow"><div class="card">
+  <h1 style="font-size:32px">Masuk admin</h1>
+  <p class="muted">Khusus pengurus yang diberi akses oleh admin utama. Pengunjung biasa tidak perlu masuk.</p>
+  <form class="form" id="loginForm" autocomplete="on">
+    <label class="f" for="lu"><span>Username</span><input id="lu" name="username" autocomplete="username" required></label>
+    <label class="f" for="lp"><span>Password</span><input id="lp" name="password" type="password" autocomplete="current-password" required></label>
+    <p class="err" id="loginErr" role="alert" hidden></p>
+    <button class="btn" type="submit">Masuk</button>
+  </form>
+  ${DEMO ? `<p class="small muted" style="margin-top:16px">Mode demo — coba <b>admin</b> / <b>demo</b> (admin utama) atau <b>kastrad</b> / <b>demo</b> (admin satu departemen).</p>` : ""}
+</div></div></section>`;
+}
+function summ(tab, r) {
+  if (tab === "departemen") { const p = pal(r.warna); return `<span class="thumb" style="background:${p.bg};color:${p.fg};width:auto;padding:0 8px">${esc((r.singkatan || "?").slice(0, 8))}</span><span class="sm"><b>${esc(r.nama || "(departemen baru)")}</b><small>#dep-${esc(r.id || "…")}</small></span>`; }
+  if (tab === "pengurus") { const f = safeUrl(r.foto); return `${f ? `<img class="thumb" src="${esc(f)}" alt="" referrerpolicy="no-referrer">` : `<span class="thumb" style="background:var(--lime);color:var(--deep);border-radius:50%">${esc(initials(r.nama))}</span>`}<span class="sm"><b>${esc(r.nama || "(nama belum diisi)")}</b><small>${esc((r.jabatan || "") + " · " + depName(r.departemen))}</small></span>`; }
+  if (tab === "proker") return `<span class="st st-${stKey(r.status)}">${stKey(r.status)}</span><span class="sm"><b>${esc(r.nama || "(proker baru)")}</b><small>${esc(fmtR(r.tanggalMulai, r.tanggalSelesai) + " · " + depName(r.departemen))}</small></span>`;
+  const g = safeUrl(r.gambar);
+  return `${g ? `<img class="thumb" src="${esc(g)}" alt="" referrerpolicy="no-referrer">` : `<span class="thumb"></span>`}<span class="sm"><b>${esc(r.judul || "(dokumentasi baru)")}</b><small>${esc([fmtD(r.tanggal), depName(r.departemen)].filter(Boolean).join(" · "))}</small></span>`;
+}
+function field(f, v, i, row) {
+  v = v == null ? "" : String(v);
+  const id = `f-${f.k}-${i == null ? "u" : i}`;
+  const data = `data-k="${f.k}"${i != null ? ` data-i="${i}"` : ""}`;
+  const lab = `<span>${esc(f.l)}${f.req ? " *" : ""}</span>`, hint = f.h ? `<small>${esc(f.h)}</small>` : "";
+  if (f.t === "img") {
+    const u = safeUrl(v);
+    return `<div class="f full">${lab}<div class="imgf"><img class="pv" alt="" src="${u ? esc(u) : BLANK}" referrerpolicy="no-referrer"><div class="imgc"><input id="${id}" ${data} type="url" inputmode="url" placeholder="https://… , foto/nama.jpg, atau klik Unggah" value="${esc(v)}" aria-label="${esc(f.l)} (tautan)"><label class="btn line up">Unggah foto<input type="file" accept="image/*" data-up="${f.k}"${i != null ? ` data-i="${i}"` : ""} hidden></label></div></div>${hint}</div>`;
+  }
+  let input;
+  if (f.t === "area") input = `<textarea id="${id}" ${data} rows="4">${esc(v)}</textarea>`;
+  else if (f.t === "sel") input = `<select id="${id}" ${data}>${f.o.map(([ov, ol]) => `<option value="${esc(ov)}"${ov === v ? " selected" : ""}>${esc(ol)}</option>`).join("")}</select>`;
+  else if (f.t === "dep") {
+    const opts = [["bph", "Pengurus Inti"], ["dpo", "Dewan Pertimbangan Organisasi (DPO)"], ...deps().map(d => [d.id, d.nama])];
+    input = `<select id="${id}" ${data}${isSuper() ? "" : " disabled"}>${opts.map(([ov, ol]) => `<option value="${esc(ov)}"${ov === v ? " selected" : ""}>${esc(ol)}</option>`).join("")}</select>`;
+  } else {
+    const ro = f.lock && row && S.data.departemen.some(d => d.id === row.id && row.id) ? " readonly" : "";
+    input = `<input id="${id}" ${data} type="${f.t === "date" ? "date" : f.t === "num" ? "number" : "text"}" value="${esc(v)}"${ro}>`;
+  }
+  return `<label class="f${f.t === "area" || f.full ? " full" : ""}" for="${id}">${lab}${input}${hint}</label>`;
+}
+function rowCard(tab, r, i) {
+  const canDel = isSuper() || tab !== "departemen";
+  return `<details class="row" data-i="${i}"${A.open === r.id || (!r.id && A.open === "new") ? " open" : ""}><summary>${summ(tab, r)}<span class="chev" aria-hidden="true">▾</span></summary>
+  <div class="rowbody">${FIELDS[tab].map(f => field(f, r[f.k], i, r)).join("")}
+  ${canDel ? `<div class="full rowfoot"><button class="btn danger" type="button" data-act="del" data-i="${i}">Hapus</button></div>` : ""}</div></details>`;
+}
+function editor() {
+  const tab = A.tab, dr = A.draft[tab];
+  if (tab === "umum") return `<p class="small muted">Identitas himpunan, visi misi, kontak, logo, dan ID Google Calendar.</p><div class="rowbody solo">${FIELDS.umum.map(f => field(f, dr[f.k], null, null)).join("")}</div>`;
+  const role = S.user.peran;
+  const idx = dr.map((r, i) => i).filter(i => isSuper() || (tab === "departemen" ? dr[i].id === role : dr[i].departemen === role));
+  const canAdd = isSuper() || tab !== "departemen";
+  return `${canAdd ? `<div class="edtools"><button class="btn" type="button" data-act="add">+ Tambah ${esc(tlabel(tab).toLowerCase())}</button><input type="search" placeholder="Cari…" data-act="find" aria-label="Cari data"></div>` : ""}
+  <p class="small muted">${esc(HINTS[tab] || "")}</p>
+  <div class="rows">${idx.length ? idx.map(i => rowCard(tab, dr[i], i)).join("") : `<p class="empty">Belum ada data. Klik “Tambah”.</p>`}</div>`;
+}
+function vAdmin() {
+  if (!S.user) return vLogin();
+  if (!A.tab || !allowedTabs().some(t => t[0] === A.tab)) A.tab = isSuper() ? "umum" : "pengurus";
+  ensureDraft(A.tab);
+  const role = isSuper() ? "Admin utama" : "Admin " + depName(S.user.peran);
+  return `<section class="band" style="padding-bottom:24px"><div class="wrap">
+  <div class="ahead"><div><h1>Mode Admin</h1><p class="muted">Masuk sebagai <b>${esc(S.user.nama || S.user.username)}</b> · ${esc(role)}${DEMO ? ` · <span class="st st-Berjalan">mode demo</span>` : ""}</p></div><button class="btn line" type="button" data-act="logout">Keluar</button></div>
+  ${S.empty && !DEMO ? (isSuper() ? `<div class="banner"><span><b>Database Google Sheet masih kosong.</b> Klik sekali untuk menyalin data bawaan ke Sheet, lalu mulai mengedit.</span><button class="btn" type="button" data-act="seed">Salin data awal</button></div>` : `<div class="banner">Database masih kosong. Minta admin utama menyalin data awal terlebih dahulu.</div>`) : ""}
+  <div class="tabs" role="tablist">${allowedTabs().map(([k, l]) => `<button class="tab" type="button" role="tab" data-tab="${k}" aria-selected="${A.tab === k}">${l}${A.dirty[k] ? " •" : ""}</button>`).join("")}</div>
+  <div id="ed">${editor()}</div>
+</div></section>
+<div class="savebar"><span class="msg${A.err ? " err" : ""}" id="amsg" role="status">${esc(A.msg)}</span><button class="btn line" type="button" data-act="reset"${A.dirty[A.tab] ? "" : " disabled"}>Batalkan perubahan</button><button class="btn" type="button" data-act="save"${A.busy ? " disabled" : ""}>${A.busy ? "Menyimpan…" : "Simpan " + esc(tlabel(A.tab).toLowerCase())}</button></div>`;
+}
+function setMsg(m, err) { A.msg = m; A.err = !!err; const el = document.getElementById("amsg"); if (el) { el.textContent = m; el.className = "msg" + (err ? " err" : ""); } }
+function markDirty() {
+  A.dirty[A.tab] = true;
+  const r = document.querySelector('[data-act="reset"]'); if (r) r.disabled = false;
+  const t = document.querySelector(`[data-tab="${A.tab}"]`); if (t && !t.textContent.endsWith("•")) t.textContent += " •";
+}
+function validate(tab, rows) {
+  if (tab === "umum") return "";
+  const req = FIELDS[tab].filter(f => f.req).map(f => f.k);
+  const bad = rows.filter(r => req.some(k => !String(r[k] || "").trim()));
+  if (bad.length) return `Ada ${bad.length} data yang belum lengkap (wajib: ${req.map(k => FIELDS[tab].find(f => f.k === k).l.toLowerCase()).join(", ")}).`;
+  if (tab === "proker") { const x = rows.find(r => r.tanggalSelesai && r.tanggalMulai && r.tanggalSelesai < r.tanggalMulai); if (x) return `Tanggal selesai “${x.nama}” lebih awal dari tanggal mulai.`; }
+  if (tab === "departemen") {
+    rows.forEach(r => { if (!r.id) r.id = slug(r.singkatan || r.nama); });
+    const ids = rows.map(r => r.id), dup = ids.find((x, i) => !x || ids.indexOf(x) !== i);
+    if (dup !== undefined) return "Kode halaman departemen harus unik dan tidak boleh kosong.";
+  }
+  return "";
+}
+async function seedAll() {
+  // Ambil salinan semua bagian dulu, karena data di layar berganti setelah tiap simpan.
+  const parts = TABS.map(([tab, , key]) => [tab, key, clone(A.draft[tab] || (tab === "umum" ? S.data.pengaturan : S.data[key]))]);
+  let r = null;
+  for (const [tab, key, rows] of parts) {
+    setMsg("Menyalin " + tlabel(tab).toLowerCase() + "…");
+    r = await post({ action: "save", token: S.user.token, table: key, rows });
+  }
+  applyServer(r);
+}
+async function save() {
+  const tab = A.tab, key = tkey(tab);
+  const rows = clone(A.draft[tab]);
+  const v = validate(tab, rows); if (v) { setMsg(v, true); return; }
+  A.busy = true; setMsg("Menyimpan…"); render();
+  try {
+    if (DEMO) {
+      if (tab === "umum") S.data.pengaturan = rows; else S.data[key] = rows;
+      const ok = LS.set("hmjk-demo", S.data); setEvents();
+      A.msg = ok ? "Tersimpan di browser ini (mode demo)." : "Tersimpan sementara — penyimpanan browser penuh atau tidak tersedia."; A.err = false;
+    } else {
+      if (S.empty) { if (!isSuper()) throw new Error("Database masih kosong. Admin utama perlu menyalin data awal."); A.draft[tab] = rows; await seedAll(); A.msg = "Data awal tersalin dan perubahan tersimpan."; }
+      else { const r = await post({ action: "save", token: S.user.token, table: key, rows }); applyServer(r); A.msg = "Tersimpan ke Google Sheet." + (r.note ? " " + r.note : ""); }
+      A.err = false;
+    }
+    A.dirty[tab] = false; delete A.draft[tab];
+    if (tab === "departemen") { delete A.draft.pengurus; delete A.draft.proker; delete A.draft.dokumentasi; }
+    renderChrome();
+  } catch (e) { failed(e); }
+  A.busy = false; render();
+}
+function failed(e) {
+  if (e && e.auth) { S.user = null; SS.del("hmjk-user"); A.draft = {}; A.dirty = {}; A.msg = ""; alertLogin("Sesi berakhir. Silakan masuk lagi."); return; }
+  A.err = true; A.msg = e && e.name === "AbortError" ? "Koneksi terlalu lama. Periksa internet lalu coba lagi." : ((e && e.message) || "Terjadi kesalahan.");
+}
+let pendingLoginMsg = "";
+function alertLogin(m) { pendingLoginMsg = m; }
+function shrink(file, max, png) {
+  return new Promise((res, rej) => {
+    const img = new Image(), u = URL.createObjectURL(file);
+    img.onload = () => {
+      const s = Math.min(1, max / Math.max(img.width, img.height));
+      const c = document.createElement("canvas"); c.width = Math.max(1, Math.round(img.width * s)); c.height = Math.max(1, Math.round(img.height * s));
+      const x = c.getContext("2d"); if (!png) { x.fillStyle = "#fff"; x.fillRect(0, 0, c.width, c.height); }
+      x.drawImage(img, 0, 0, c.width, c.height); URL.revokeObjectURL(u);
+      res(c.toDataURL(png ? "image/png" : "image/jpeg", .82));
+    };
+    img.onerror = () => { URL.revokeObjectURL(u); rej(new Error("File tersebut bukan gambar yang dapat dibaca.")); };
+    img.src = u;
+  });
+}
+function setVal(k, i, v) {
+  if (A.tab === "umum") A.draft.umum[k] = v; else A.draft[A.tab][i][k] = v;
+  const sel = `[data-k="${k}"]` + (i != null && i !== "" ? `[data-i="${i}"]` : ":not([data-i])");
+  const inp = document.querySelector("#ed " + sel); if (inp) { inp.value = v; const pv = inp.closest(".imgf"); if (pv) pv.querySelector(".pv").src = safeUrl(v) || BLANK; }
+  markDirty();
+}
+async function onUpload(input) {
+  const file = input.files && input.files[0]; if (!file) return;
+  const k = input.dataset.up, i = input.dataset.i ?? null;
+  if (!/^image\//.test(file.type)) { setMsg("Pilih file gambar (JPG, PNG, atau WEBP).", true); return; }
+  setMsg("Memproses gambar…");
+  try {
+    const png = k === "logo" && file.type === "image/png";
+    const data = await shrink(file, k === "gambar" || k === "fotoBersama" ? 1600 : 800, png);
+    let url = data;
+    if (!DEMO) { setMsg("Mengunggah ke Google Drive…"); const r = await post({ action: "upload", token: S.user.token, name: file.name, mime: png ? "image/png" : "image/jpeg", data: data.split(",")[1] }); url = r.url; }
+    setVal(k, i, url);
+    setMsg(DEMO ? "Gambar dimuat (mode demo). Klik Simpan agar tidak hilang." : "Foto terunggah ke Google Drive. Klik Simpan agar tercatat.");
+  } catch (e) { failed(e); if (!S.user) render(); else setMsg(A.msg, true); }
+  input.value = "";
+}
+
+/* ---------- KERANGKA: header, footer, paranada ---------- */
+function renderChrome() {
+  const P = S.data.pengaturan, logo = safeUrl(P.logo);
+  document.getElementById("mark").classList.toggle("img", !!logo);
+  document.getElementById("mark").innerHTML = logo ? `<img src="${esc(logo)}" alt="" referrerpolicy="no-referrer">` : esc((P.singkatan || "HMJK").slice(0, 5));
+  document.getElementById("brandName").textContent = P.singkatan || "HMJK";
+  document.getElementById("brandSub").textContent = "UIN Alauddin Makassar";
+  document.getElementById("demoBar").hidden = !DEMO;
+  document.getElementById("ddp").innerHTML = deps().map(d => { const pl = pal(d.warna); return `<a href="#dep-${esc(d.id)}">${safeUrl(d.logo) ? logoImg(d, "") : `<span class="ddi" style="background:${pl.bg};color:${pl.fg}">${esc((d.singkatan || "").slice(0, 6))}</span>`}<span><b>${esc(d.nama)}</b><small>${esc(d.singkatan || "")}</small></span></a>`; }).join("") + `<a class="all" href="#departemen">Semua departemen →</a>`;
+  const ig = handle(P.instagram), tt = handle(P.tiktok);
+  document.getElementById("foot").innerHTML = `<div><div class="fbrand">${logo ? `<img src="${esc(logo)}" alt="" referrerpolicy="no-referrer">` : ""}<h3>${esc(P.namaOrganisasi || "")}</h3></div><p>${esc(P.kampus || "")}</p>${P.alamat ? `<p>${esc(P.alamat)}</p>` : ""}${P.jargon ? `<p style="color:var(--lime);font-weight:600">“${esc(P.jargon)}”</p>` : ""}</div>
+  <div><h3>Jelajahi</h3><ul><li><a href="#visi-misi">Visi &amp; misi</a></li><li><a href="#inti">Inti</a></li><li><a href="#pengurus">Pengurus</a></li><li><a href="#departemen">Departemen</a></li><li><a href="#proker">Program kerja</a></li><li><a href="#dokumentasi">Dokumentasi</a></li><li><a href="#agenda">Agenda</a></li></ul></div>
+  <div><h3>Kontak</h3><ul>${P.email ? `<li><a href="mailto:${esc(P.email)}">${esc(P.email)}</a></li>` : ""}${ig ? `<li><a href="https://instagram.com/${esc(ig)}" target="_blank" rel="noopener">Instagram @${esc(ig)}</a></li>` : ""}${tt ? `<li><a href="https://www.tiktok.com/@${esc(tt)}" target="_blank" rel="noopener">TikTok @${esc(tt)}</a></li>` : ""}${!P.email && !ig && !tt ? `<li class="small">Kontak belum diisi.</li>` : ""}<li><a href="#admin">Masuk admin</a></li></ul></div>
+  <div class="copy"><span>© ${new Date().getFullYear()} ${esc(P.singkatan || "HMJK")} UIN Alauddin Makassar · ${esc(kabSub())}</span><span>${DEMO ? "Mode demo" : "Konten dikelola Departemen Jaringan dan Komunikasi"}</span></div>`;
+}
+let ro = null;
+function drawStave(svg) {
+  const W = svg.clientWidth || 900, H = svg.clientHeight || 230, D = deps(), n = D.length;
+  if (svg.dataset.size === W + "x" + H) return; // ukuran sama: jangan ulang gambar (animasi tetap berjalan)
+  svg.dataset.size = W + "x" + H;
+  if (!n) { svg.innerHTML = ""; return; }
+  const gap = 13, mid = Math.round(H * .56), pad = Math.max(28, Math.min(80, W * .06)), step = (W - 2 * pad) / n;
+  const showLabels = step >= 66, lvl = [4.2, 5.6, 3.6, 6.2, 4.8, 3.9, 5.9, 4.4, 5.2, 3.7, 6, 4.6];
+  const f = v => Math.round(v * 10) / 10;
+  let d = `M0 ${mid}`, notes = "";
+  const first = !svg.dataset.drawn; svg.dataset.drawn = "1";
+  D.forEach((dp, i) => {
+    const cx = pad + step * (i + .5), pk = f(mid - lvl[i % lvl.length] * gap), w = Math.min(step, 140);
+    d += ` L${f(cx - w * .42)} ${mid} Q${f(cx - w * .33)} ${f(mid - gap * .9)} ${f(cx - w * .24)} ${mid} L${f(cx - w * .1)} ${mid} L${f(cx - w * .06)} ${f(mid + gap * .6)} L${f(cx)} ${pk} L${f(cx + w * .07)} ${f(mid + gap * 1.7)} L${f(cx + w * .12)} ${mid} Q${f(cx + w * .25)} ${f(mid - gap * 1.3)} ${f(cx + w * .38)} ${mid}`;
+    const p = pal(dp.warna);
+    notes += `<a class="note${first ? " pop" : ""}" style="--i:${i}" href="#dep-${esc(dp.id)}" aria-label="${esc(dp.nama)}"><title>${esc(dp.nama)}</title><circle cx="${f(cx)}" cy="${pk}" r="${step < 50 ? 10 : 13}" fill="${p.on}"/>${showLabels ? `<text x="${f(cx)}" y="${mid + 2 * gap + 30}">${esc(dp.singkatan || "")}</text>` : ""}</a>`;
+  });
+  d += ` L${W} ${mid}`;
+  svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+  svg.innerHTML = [-2, -1, 0, 1, 2].map(k => `<line class="sl" x1="0" x2="${W}" y1="${mid + k * gap}" y2="${mid + k * gap}"/>`).join("")
+    + `<path class="ecg${first ? " anim" : ""}" pathLength="1" d="${d}"/>` + notes
+    + (RM() ? "" : `<circle class="blip" r="4.5" opacity="0"><animate attributeName="opacity" to="1" dur=".4s" begin="${first ? 2.9 : 0}s" fill="freeze"/><animateMotion dur="4.5s" begin="${first ? 2.9 : 0}s" repeatCount="indefinite" path="${d}"/></circle>`);
+}
+function mountStave() {
+  const s = document.getElementById("stave"); if (!s) return;
+  if (ro) ro.disconnect();
+  ro = new ResizeObserver(() => drawStave(s)); ro.observe(s); drawStave(s);
+}
+
+/* ---------- ROUTER ---------- */
+const ROUTES = { beranda: vHome, "visi-misi": vHome, pengurus: vPengurus, departemen: vDeps, proker: vProker, dokumentasi: vDok, agenda: vAgenda, admin: vAdmin };
+const TITLES = { beranda: "", "visi-misi": "Visi & Misi", pengurus: "Pengurus", inti: "Inti", departemen: "Departemen", proker: "Program Kerja", dokumentasi: "Dokumentasi", agenda: "Agenda", admin: "Mode Admin" };
+const main = document.getElementById("main");
+function route() { let h = ""; try { h = decodeURIComponent(location.hash.slice(1)); } catch (e) {} return h || "beranda"; }
+const RM = () => !!(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches);
+let io = null, lastRoute = null;
+function countUp(el) {
+  const n = parseInt(el.dataset.count, 10); if (!n || RM()) return;
+  const t0 = performance.now(), dur = 1500;
+  const step = t => { const k = Math.min(1, (t - t0) / dur); el.textContent = Math.round(n * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(step); };
+  el.textContent = "0"; requestAnimationFrame(step);
+}
+function reveal(root) {
+  const els = (root || main).querySelectorAll(".rv:not(.in)");
+  const show = el => { el.classList.add("in"); el.querySelectorAll("[data-count]").forEach(countUp); };
+  if (RM() || !("IntersectionObserver" in window)) { els.forEach(el => el.classList.add("in")); return; }
+  if (!io) io = new IntersectionObserver(es => es.forEach(x => { if (x.isIntersecting) { io.unobserve(x.target); show(x.target); } }), { rootMargin: "0px 0px -6% 0px" });
+  els.forEach(el => io.observe(el));
+}
+function render() {
+  if (!S.data) return;
+  const h = route();
+  const html = h === "inti" ? vDep("bph") : h.startsWith("dep-") ? vDep(h.slice(4)) : (ROUTES[h] || vHome)();
+  if (io) io.disconnect();
+  main.innerHTML = (S.error ? `<div class="wrap"><p class="banner">${esc(S.error)}</p></div>` : "") + html;
+  if (h !== lastRoute && !RM()) { main.classList.remove("pg"); void main.offsetWidth; main.classList.add("pg"); }
+  lastRoute = h;
+  reveal();
+  document.querySelectorAll("#nav>a").forEach(a => { const r = a.getAttribute("href").slice(1); if (r === h || (r === "beranda" && h === "visi-misi")) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
+  document.getElementById("dd").classList.toggle("cur", h === "departemen" || (h.startsWith("dep-") && canon(h.slice(4)) !== "bph"));
+  if (h.startsWith("dep-") && canon(h.slice(4)) === "bph") document.querySelectorAll('#nav>a[href="#inti"]').forEach(a => a.setAttribute("aria-current", "page"));
+  document.querySelectorAll("#ddp a").forEach(a => { if (a.getAttribute("href") === "#" + h) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
+  const sing = S.data.pengaturan.singkatan || "HMJK";
+  document.title = (h.startsWith("dep-") ? (dep(h.slice(4)) || {}).nama || "Departemen" : TITLES[h] || "") ? `${h.startsWith("dep-") ? ((dep(h.slice(4)) || {}).singkatan || "Departemen") : TITLES[h]} · ${sing} UIN Alauddin` : `${sing} UIN Alauddin`;
+  if (h === "beranda" || h === "visi-misi" || !ROUTES[h] && h !== "inti" && !h.startsWith("dep-")) mountStave(); else if (ro) { ro.disconnect(); ro = null; }
+  if (h === "admin" && !S.user && pendingLoginMsg) { const e = document.getElementById("loginErr"); e.textContent = pendingLoginMsg; e.hidden = false; pendingLoginMsg = ""; }
+}
+function toSection() {
+  if (route() !== "visi-misi") { window.scrollTo({ top: 0, left: 0, behavior: "instant" }); return; }
+  const el = document.getElementById("visimisi"); if (!el) return;
+  el.querySelectorAll(".rv").forEach(x => x.classList.add("in"));
+  el.scrollIntoView({ behavior: RM() ? "auto" : "smooth" });
+}
+const nav = document.getElementById("nav"), menuBtn = document.getElementById("menuBtn");
+menuBtn.addEventListener("click", () => { const o = nav.classList.toggle("open"); menuBtn.setAttribute("aria-expanded", o); });
+const dd = document.getElementById("dd"), topBar = document.getElementById("top");
+window.addEventListener("hashchange", () => { nav.classList.remove("open"); dd.open = false; menuBtn.setAttribute("aria-expanded", "false"); render(); toSection(); });
+document.addEventListener("click", e => { if (dd.open && !dd.contains(e.target)) dd.open = false; });
+document.addEventListener("keydown", e => { if (e.key === "Escape" && dd.open) { dd.open = false; dd.querySelector("summary").focus(); } });
+nav.addEventListener("click", e => { if (e.target.closest("a") && e.target.closest("a").getAttribute("href") === location.hash) { nav.classList.remove("open"); dd.open = false; menuBtn.setAttribute("aria-expanded", "false"); toSection(); } });
+const onScroll = () => topBar.classList.toggle("sc", window.scrollY > 8);
+window.addEventListener("scroll", onScroll, { passive: true });
+window.addEventListener("beforeunload", e => { if (Object.values(A.dirty).some(Boolean)) { e.preventDefault(); e.returnValue = ""; } });
+
+/* ---------- INTERAKSI ---------- */
+document.addEventListener("error", e => {
+  const t = e.target;
+  if (!(t instanceof HTMLImageElement) || t.dataset.failed) return;
+  t.dataset.failed = "1";
+  const av = t.closest(".av"), mk = t.closest(".mark"), pi = t.closest(".pimg");
+  if (pi) { const b = pi.parentElement.querySelector("b"); pi.textContent = initials(b ? b.textContent : "?"); return; }
+  if (av) { const b = av.parentElement.querySelector("b"); av.textContent = initials(b ? b.textContent : "?"); return; }
+  if (mk) { mk.classList.remove("img"); mk.textContent = (S.data && S.data.pengaturan.singkatan) || "HMJK"; return; }
+  if (t.classList.contains("pv")) { t.src = BLANK; return; }
+  t.style.display = "none";
+}, true);
+main.addEventListener("click", async e => {
+  const chip = e.target.closest("[data-f][data-v]");
+  if (chip) { const v = chip.dataset.v; if (chip.dataset.f === "peng") fPeng = v; else if (chip.dataset.f === "pst") fSt = v; else if (chip.dataset.f === "dok") fDok = v; render(); return; }
+  const am = e.target.closest("[data-agm]");
+  if (am) { agM = am.dataset.agm; main.querySelectorAll("[data-agm]").forEach(b => b.setAttribute("aria-pressed", String(b === am))); const l = document.getElementById("agList"); if (l) l.innerHTML = agMonth(evOk()); return; }
+  const ay = e.target.closest("[data-agy]");
+  if (ay) { const Y = ay.dataset.agy; if (!Y) return; agM = evOk().map(mKey).filter(k => k.startsWith(Y)).sort()[0] || Y + "-01"; const w = document.getElementById("agWrap"); if (w) { w.innerHTML = agendaYear(); w.querySelectorAll(".rv").forEach(x => x.classList.add("in")); } return; }
+  const tile = e.target.closest("[data-lb]");
+  if (tile) { openLb(tile.dataset.lb); return; }
+  const tab = e.target.closest("[data-tab]");
+  if (tab) { A.tab = tab.dataset.tab; A.open = null; if (!A.busy) A.msg = ""; render(); return; }
+  const act = e.target.closest("button[data-act]"); if (!act) return;
+  const a = act.dataset.act;
+  if (a === "logout") { if (Object.values(A.dirty).some(Boolean) && !act.dataset.armed) { act.dataset.armed = "1"; act.textContent = "Buang perubahan & keluar?"; return; } S.user = null; SS.del("hmjk-user"); A.draft = {}; A.dirty = {}; A.msg = ""; render(); }
+  else if (a === "add") { const r = defaults(A.tab); A.draft[A.tab].unshift(r); A.open = r.id || "new"; markDirty(); render(); const first = document.querySelector("#ed details.row[open] input, #ed details.row[open] textarea"); if (first) first.focus(); }
+  else if (a === "del") { if (!act.dataset.armed) { act.dataset.armed = "1"; act.textContent = "Yakin hapus? Klik lagi"; return; } A.draft[A.tab].splice(+act.dataset.i, 1); markDirty(); setMsg("Data dihapus dari daftar. Klik Simpan untuk menerapkan."); document.getElementById("ed").innerHTML = editor(); }
+  else if (a === "reset") { delete A.draft[A.tab]; A.dirty[A.tab] = false; A.msg = "Perubahan dibatalkan."; A.err = false; render(); }
+  else if (a === "save") { await save(); }
+  else if (a === "seed") { A.busy = true; render(); try { await seedAll(); A.msg = "Data awal tersalin ke Google Sheet. Silakan mulai mengedit."; A.err = false; A.draft = {}; A.dirty = {}; renderChrome(); } catch (err) { failed(err); } A.busy = false; render(); }
+});
+main.addEventListener("input", e => {
+  const t = e.target;
+  if (t.dataset.act === "find") { const q = t.value.trim().toLowerCase(); document.querySelectorAll("#ed details.row").forEach(d => { d.hidden = q && !d.textContent.toLowerCase().includes(q) && !Array.from(d.querySelectorAll("input,textarea")).some(x => x.value.toLowerCase().includes(q)); }); return; }
+  if (t.dataset.k === undefined || !A.draft[A.tab]) return;
+  if (A.tab === "umum") A.draft.umum[t.dataset.k] = t.value; else A.draft[A.tab][+t.dataset.i][t.dataset.k] = t.value;
+  markDirty();
+  if (t.closest(".imgf")) t.closest(".imgf").querySelector(".pv").src = safeUrl(t.value) || BLANK;
+});
+main.addEventListener("change", e => {
+  const t = e.target;
+  if (t.dataset.up !== undefined) { onUpload(t); return; }
+  if (t.dataset.f === "pdep") { fDep = t.value; render(); return; }
+  if (t.dataset.k !== undefined && A.tab !== "umum") { const row = t.closest("details.row"); if (row) { const r = A.draft[A.tab][+row.dataset.i]; const s = row.querySelector("summary"); s.innerHTML = summ(A.tab, r) + `<span class="chev" aria-hidden="true">▾</span>`; } }
+});
+main.addEventListener("submit", async e => {
+  if (e.target.id !== "loginForm") return;
+  e.preventDefault();
+  const f = e.target, err = document.getElementById("loginErr"), btn = f.querySelector("button");
+  const u = f.username.value.trim().toLowerCase(), p = f.password.value;
+  err.hidden = true; btn.disabled = true; btn.textContent = "Memeriksa…";
+  try {
+    if (DEMO) { const a = DEMO_AKUN.find(x => x.username === u && x.password === p); if (!a) throw new Error("Username atau password salah."); S.user = { username: a.username, peran: a.peran, nama: a.nama, token: "demo" }; }
+    else { const r = await post({ action: "login", username: u, password: p }); S.user = Object.assign({ token: r.token }, r.user); }
+    SS.set("hmjk-user", S.user); A.draft = {}; A.dirty = {}; A.tab = null; A.msg = ""; A.err = false; render();
+  } catch (x) { err.textContent = x.name === "AbortError" ? "Koneksi terlalu lama. Coba lagi." : x.message; err.hidden = false; btn.disabled = false; btn.textContent = "Masuk"; }
+});
+const lb = document.getElementById("lb");
+function openLb(id) {
+  const x = S.data.dokumentasi.find(r => r.id === id); if (!x) return;
+  const u = safeUrl(x.gambar), d = dep(x.departemen);
+  document.getElementById("lbBody").innerHTML = `${u ? `<img src="${esc(u)}" alt="${esc(x.judul)}" referrerpolicy="no-referrer">` : `<div class="tile" style="border-radius:0;cursor:default"><span class="ph">Foto belum diunggah</span></div>`}<div class="lbt"><div><h3>${esc(x.judul)}</h3><div class="meta">${d ? tagHtml(x.departemen) : ""}<span>${esc(fmtD(x.tanggal))}</span></div>${x.keterangan ? `<p>${esc(x.keterangan)}</p>` : ""}</div><button class="btn line" type="button" id="lbClose">Tutup</button></div>`;
+  if (typeof lb.showModal === "function") lb.showModal(); else lb.setAttribute("open", "");
+  document.getElementById("lbClose").addEventListener("click", () => lb.close ? lb.close() : lb.removeAttribute("open"));
+}
+lb.addEventListener("click", e => { if (e.target === lb) lb.close(); });
+lb.addEventListener("click", e => { if (e.target.closest("a")) lb.close(); });
+
+/* ---------- MULAI ---------- */
+(async () => {
+  S.user = SS.get("hmjk-user");
+  if (S.user && DEMO !== (S.user.token === "demo")) { S.user = null; SS.del("hmjk-user"); }
+  await load();
+  renderChrome();
+  render();
+  onScroll();
+  if (route() === "visi-misi") toSection();
+})();
+}
+</script>
+</body>
+</html>
